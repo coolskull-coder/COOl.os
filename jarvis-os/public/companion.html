@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-theme="slate" data-font-scale="1" data-reduced-motion="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jarvis Companion — Autonomous Manager &amp; Failover Continuity</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/companion.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to companion workspace</a>
+
+  <div class="companion-shell">
+    <header role="banner" class="companion-topbar">
+      <div class="brand-row">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <div class="brand-copy">
+          <h1 class="brand-title">Jarvis Companion</h1>
+          <p class="brand-subtitle">Autonomous Manager &amp; Shutdown Failover</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <span id="companion-sse-badge" class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Connecting...</span>
+        </span>
+        <button type="button" id="companion-theme-btn" class="btn btn-sm">Theme: Slate</button>
+        <a href="/" class="btn btn-sm">Desktop OS</a>
+      </div>
+    </header>
+
+    <div id="companion-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <main id="main-content" role="main" class="companion-main" tabindex="-1">
+      <!-- 1. PC Shutdown Failover & Continuity -->
+      <section class="card stack-sm" aria-labelledby="failover-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="failover-heading" class="card-title">PC Shutdown Failover Continuity</h2>
+            <p class="card-subtitle">Portable snapshot for continuing active missions when your workstation powers off.</p>
+          </div>
+          <button type="button" id="companion-failover-btn" class="btn btn-primary btn-sm">
+            Prepare Failover Snapshot
+          </button>
+        </div>
+        <div id="companion-failover-status" class="failover-box">
+          <p class="muted">Checking latest failover snapshot...</p>
+        </div>
+      </section>
+
+      <!-- 2. Autonomous Manager Mission Submission & Feed -->
+      <section class="companion-grid" aria-label="Autonomous Manager Workspace">
+        <div class="card stack-sm">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Autonomous Away-Mode Mission</h2>
+              <p class="card-subtitle">Delegate work across all 5 pre-installed agents while away from PC or phone.</p>
+            </div>
+          </div>
+
+          <form id="companion-mission-form" class="stack-sm">
+            <label class="field">
+              <span class="field-label">Mission Title</span>
+              <input
+                id="mission-title-input"
+                name="title"
+                class="input"
+                type="text"
+                placeholder="e.g. Q4 Telemetry Module &amp; Audit"
+              >
+            </label>
+            <label class="field">
+              <span class="field-label">Objective</span>
+              <textarea
+                id="mission-objective-input"
+                name="objective"
+                class="textarea"
+                placeholder="Describe what Jarvis Manager should design, implement, test, and audit autonomously..."
+                required
+              ></textarea>
+            </label>
+            <div class="toggle-row">
+              <label class="checkbox-row">
+                <input id="mission-away-checkbox" name="awayMode" type="checkbox" checked>
+                <span>Away Mode (autonomous background execution)</span>
+              </label>
+              <label class="checkbox-row">
+                <input id="mission-notify-checkbox" name="notifyPhone" type="checkbox" checked>
+                <span>Notify phone on completion</span>
+              </label>
+            </div>
+            <div class="action-row">
+              <button type="submit" id="companion-mission-submit-btn" class="btn btn-primary">
+                Launch Autonomous Mission
+              </button>
+              <span id="mission-form-status" class="small-note mono"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="card stack-sm">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Pre-Installed Coding Agents</h2>
+              <p class="card-subtitle">Ready out of the box with zero manual installation.</p>
+            </div>
+            <span id="agents-ready-count" class="pill pill-ok mono">0 ready</span>
+          </div>
+          <ul id="companion-agents-list" class="agent-list" aria-label="Pre-installed coding agents"></ul>
+        </div>
+      </section>
+
+      <!-- 3. Active & Completed Missions -->
+      <section class="card stack-sm" aria-labelledby="missions-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="missions-heading" class="card-title">Manager Missions &amp; Agent Delegations</h2>
+            <p class="card-subtitle">Live progress across Architect, Coder, Tester, Security Auditor, and Reviewer.</p>
+          </div>
+          <button type="button" id="companion-refresh-btn" class="btn btn-sm">Refresh</button>
+        </div>
+        <div id="companion-missions-list" class="mission-list"></div>
+      </section>
+
+      <!-- 4. Phone Pairing & Call / SMS / Push Notifications -->
+      <section class="companion-grid" aria-label="Phone Companion Pairing and Notifications">
+        <div class="card stack-sm">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Pair Phone Companion</h2>
+              <p class="card-subtitle">Connect a phone or remote relay for calls, SMS, push alerts, and shutdown handoff.</p>
+            </div>
+          </div>
+
+          <form id="companion-pair-form" class="stack-sm">
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field-label">Device Name</span>
+                <input id="pair-name-input" name="name" class="input" type="text" placeholder="Pixel 9 Pro" required>
+              </label>
+              <label class="field">
+                <span class="field-label">Phone Number</span>
+                <input id="pair-phone-input" name="phoneNumber" class="input input-mono" type="tel" placeholder="+91 98765 43210" required>
+              </label>
+            </div>
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field-label">Platform</span>
+                <select id="pair-platform-select" name="platform" class="select">
+                  <option value="android">Android</option>
+                  <option value="ios">iOS</option>
+                  <option value="web">Mobile Web</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">Optional Relay URL</span>
+                <input id="pair-relay-input" name="relayUrl" class="input input-mono" type="url" placeholder="http://127.0.0.1:9000/relay">
+              </label>
+            </div>
+            <label class="checkbox-row">
+              <input id="pair-failover-checkbox" name="autoFailoverOnShutdown" type="checkbox" checked>
+              <span>Enable automatic failover snapshot on PC shutdown</span>
+            </label>
+            <div class="action-row">
+              <button type="submit" class="btn btn-primary btn-sm">Pair Device</button>
+              <span id="pair-form-status" class="small-note mono"></span>
+            </div>
+          </form>
+
+          <div class="subsection stack-sm">
+            <h3 class="subsection-title">Paired Devices</h3>
+            <ul id="companion-devices-list" class="compact-list" aria-label="Paired phone devices"></ul>
+          </div>
+        </div>
+
+        <div class="card stack-sm">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Call, SMS &amp; Push Dispatch</h2>
+              <p class="card-subtitle">Send immediate alerts or inspect automated mission notifications.</p>
+            </div>
+          </div>
+
+          <form id="companion-notify-form" class="stack-sm">
+            <div class="form-row-2">
+              <label class="field">
+                <span class="field-label">Channel</span>
+                <select id="notify-type-select" name="type" class="select">
+                  <option value="push">Push Notification</option>
+                  <option value="sms">SMS Alert</option>
+                  <option value="call">Voice Call Trigger</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label">Priority</span>
+                <select id="notify-priority-select" name="priority" class="select">
+                  <option value="normal">Normal</option>
+                  <option value="high">High</option>
+                  <option value="urgent">Urgent</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">Alert Title</span>
+              <input id="notify-title-input" name="title" class="input" type="text" placeholder="Workstation Status" required>
+            </label>
+            <label class="field">
+              <span class="field-label">Message</span>
+              <input id="notify-message-input" name="message" class="input" type="text" placeholder="Mission ready for review." required>
+            </label>
+            <div class="action-row">
+              <button type="submit" class="btn btn-sm">Send Alert</button>
+              <span id="notify-form-status" class="small-note mono"></span>
+            </div>
+          </form>
+
+          <div class="subsection stack-sm">
+            <h3 class="subsection-title">Recent Notifications</h3>
+            <ul id="companion-notifications-list" class="compact-list" aria-label="Phone companion notifications"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/js/companion.js"></script>
+</body>
+</html>

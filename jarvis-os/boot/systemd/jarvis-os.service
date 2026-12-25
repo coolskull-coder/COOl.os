@@ -1,0 +1,18 @@
+[Unit]
+Description=Jarvis OS — Direct-Process AI Workstation
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/jarvis-os
+Environment=NODE_ENV=production
+Environment=JARVIS_HOST=127.0.0.1
+Environment=JARVIS_PORT=4170
+ExecStart=/usr/bin/node /opt/jarvis-os/src/server.mjs
+Restart=always
+RestartSec=2
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

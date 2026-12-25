@@ -1,0 +1,64 @@
+/* Jarvis OS — Windows 11 Fluent / Bloom / Mica Workspace Mode
+ * Strictly scoped with :not([data-theme="high-contrast"]) so Alt+H WCAG AAA always wins.
+ */
+
+html[data-workspace-mode="win11"]:not([data-theme="high-contrast"]) {
+  --window-radius: 10px;
+  --flyout-radius: 12px;
+}
+
+html[data-workspace-mode="win11"][data-theme="slate"]:not([data-theme="high-contrast"]) #main-content.desktop-canvas,
+html[data-workspace-mode="win11"][data-wallpaper="bloom"][data-theme="slate"]:not([data-theme="high-contrast"]) #main-content.desktop-canvas {
+  background:
+    radial-gradient(ellipse 68% 58% at 54% 48%, rgba(56, 139, 253, 0.34), transparent 68%),
+    radial-gradient(ellipse 46% 42% at 38% 62%, rgba(99, 102, 241, 0.28), transparent 66%),
+    radial-gradient(ellipse 42% 38% at 72% 34%, rgba(14, 165, 233, 0.24), transparent 62%),
+    linear-gradient(155deg, #070B14 0%, #0D172A 46%, #09101E 100%);
+}
+
+html[data-workspace-mode="win11"][data-wallpaper="aurora"][data-theme="slate"]:not([data-theme="high-contrast"]) #main-content.desktop-canvas {
+  background:
+    radial-gradient(ellipse 75% 45% at 30% 25%, rgba(16, 185, 129, 0.24), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 75% 70%, rgba(59, 130, 246, 0.28), transparent 65%),
+    linear-gradient(160deg, #061018 0%, #0B1928 55%, #080E1A 100%);
+}
+
+html[data-workspace-mode="win11"][data-wallpaper="grid"][data-theme="slate"]:not([data-theme="high-contrast"]) #main-content.desktop-canvas {
+  background-color: #0B111C;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 60% 45%, rgba(59, 130, 246, 0.22), transparent 60%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+}
+
+html[data-workspace-mode="win11"][data-theme="paper"]:not([data-theme="high-contrast"]) #main-content.desktop-canvas {
+  background:
+    radial-gradient(ellipse 64% 56% at 54% 46%, rgba(59, 130, 246, 0.24), transparent 68%),
+    radial-gradient(ellipse 46% 42% at 36% 62%, rgba(99, 102, 241, 0.16), transparent 66%),
+    linear-gradient(155deg, #DCE7F8 0%, #EBF1FA 52%, #E2E9F5 100%);
+}
+
+html[data-workspace-mode="win11"][data-wallpaper="aurora"][data-theme="paper"]:not([data-theme="high-contrast"]) #main-content.desktop-canvas {
+  background:
+    radial-gradient(ellipse 65% 48% at 28% 28%, rgba(16, 185, 129, 0.2), transparent 65%),
+    radial-gradient(ellipse 62% 50% at 72% 68%, rgba(37, 99, 235, 0.18), transparent 65%),
+    linear-gradient(160deg, #E2F1EE 0%, #EAF1F8 55%, #DFE8F4 100%);
+}
+
+html[data-workspace-mode="win11"][data-wallpaper="grid"][data-theme="paper"]:not([data-theme="high-contrast"]) #main-content.desktop-canvas {
+  background-color: #E7EDF6;
+  background-image:
+    linear-gradient(rgba(30, 41, 59, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 41, 59, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 60% 45%, rgba(37, 99, 235, 0.14), transparent 60%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+}
+
+html[data-workspace-mode="win11"]:not([data-theme="high-contrast"]) .os-window {
+  backdrop-filter: blur(18px);
+}
+
+html[data-workspace-mode="win11"]:not([data-theme="high-contrast"]) .desktop-icon-glyph {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}

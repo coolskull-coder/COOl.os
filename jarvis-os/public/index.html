@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="en" data-theme="slate" data-font-scale="1" data-reduced-motion="false" data-workspace-mode="win11" data-wallpaper="bloom">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jarvis OS — Unified Precision Workstation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles/tokens.css">
+  <link rel="stylesheet" href="/styles/app.css">
+  <link rel="stylesheet" href="/styles/desktop.css">
+  <link rel="stylesheet" href="/styles/modes/win11-mode.css">
+  <link rel="stylesheet" href="/styles/modes/hacker-mode.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to workspace</a>
+
+  <div class="os-shell desktop-shell">
+    <nav role="navigation" aria-label="OS Workspaces" class="workspace-nav sr-only">
+      <div role="tablist" aria-label="Workspace Switcher" class="workspace-tablist">
+        <button
+          type="button"
+          role="tab"
+          id="tab-dev"
+          class="workspace-tab"
+          data-view="dev"
+          aria-controls="panel-dev"
+          aria-selected="true"
+          tabindex="0"
+        >
+          <span>1. Dev</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-designer"
+          class="workspace-tab"
+          data-view="designer"
+          aria-controls="panel-designer"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span>2. Designer</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-office"
+          class="workspace-tab"
+          data-view="office"
+          aria-controls="panel-office"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span>3. Office</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-security"
+          class="workspace-tab"
+          data-view="security"
+          aria-controls="panel-security"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span>4. Security</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-ai"
+          class="workspace-tab"
+          data-view="ai"
+          aria-controls="panel-ai"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span>5. AI &amp; Training</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-system"
+          class="workspace-tab"
+          data-view="system"
+          aria-controls="panel-system"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span>6. System &amp; Apps</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-multios"
+          class="workspace-tab"
+          data-view="multios"
+          aria-controls="panel-multios"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span>7. 4-Split OS &amp; Vault</span>
+        </button>
+      </div>
+    </nav>
+
+    <main id="main-content" role="main" class="desktop-canvas" tabindex="-1">
+      <div id="desktop-icons-grid" class="desktop-icons-grid" role="list" aria-label="Desktop shortcuts"></div>
+
+      <div id="window-layer" class="window-layer">
+        <!-- 1. Developer Workspace Window -->
+        <div id="window-dev" class="os-window" data-window-id="dev" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Dev" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group">
+              <span class="os-window-badge" aria-hidden="true"></span>
+              <span class="os-window-title">Dev</span>
+            </div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <!-- 1. Developer Workspace -->
+            <section
+              role="tabpanel"
+              id="panel-dev"
+              class="workspace-panel"
+              aria-labelledby="tab-dev"
+            >
+              <div class="panel-header">
+                <div>
+                  <h1 class="panel-title">Developer Workspace</h1>
+                  <p class="panel-subtitle">Sandboxed workspace files, static diagnostics, and Node/Python execution.</p>
+                </div>
+                <div class="panel-toolbar">
+                  <button type="button" id="dev-refresh-btn" class="btn btn-sm">Refresh</button>
+                  <button type="button" id="dev-save-btn" class="btn btn-sm">Save File (Ctrl+S)</button>
+                  <button type="button" id="dev-diag-btn" class="btn btn-sm">Diagnostics</button>
+                  <button type="button" id="dev-test-btn" class="btn btn-sm">Run Tests</button>
+                  <button type="button" id="dev-run-btn" class="btn btn-primary btn-sm">Run File (Ctrl+Enter)</button>
+                </div>
+              </div>
+
+              <div class="grid-sidebar">
+                <div class="card stack-sm">
+                  <div class="card-header">
+                    <h2 class="card-title">Workspace Files</h2>
+                  </div>
+                  <form id="dev-new-file-form" class="stack-sm">
+                    <label class="field">
+                      <span class="field-label">New File Path</span>
+                      <input id="dev-new-path" class="input input-mono" type="text" placeholder="notes/script.mjs" required>
+                    </label>
+                    <button type="submit" class="btn btn-sm">Create File</button>
+                  </form>
+                  <ul id="dev-file-list" class="list-stack" aria-label="Workspace files"></ul>
+                </div>
+
+                <div class="stack">
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 id="dev-active-filename" class="card-title mono">No file selected</h2>
+                      <button type="button" id="dev-delete-btn" class="btn btn-danger btn-sm">Delete</button>
+                    </div>
+                    <label class="field">
+                      <span class="field-label">Source Editor</span>
+                      <textarea id="dev-editor" class="textarea code-editor" spellcheck="false" aria-label="Code editor"></textarea>
+                    </label>
+                  </div>
+
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Execution &amp; Diagnostics Output</h2>
+                      <span id="dev-run-status" class="pill">idle</span>
+                    </div>
+                    <pre id="dev-output" class="terminal-output">Select a file and press Ctrl+Enter to run, or click Run Tests.</pre>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 2. Designer Workspace Window -->
+        <div id="window-designer" class="os-window" data-window-id="designer" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Designer" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group">
+              <span class="os-window-badge" aria-hidden="true"></span>
+              <span class="os-window-title">Designer</span>
+            </div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <!-- 2. Designer Workspace -->
+            <section
+              role="tabpanel"
+              id="panel-designer"
+              class="workspace-panel"
+              aria-labelledby="tab-designer"
+              hidden
+              aria-hidden="true"
+            >
+              <div class="panel-header">
+                <div>
+                  <h1 class="panel-title">Designer Workspace</h1>
+                  <p class="panel-subtitle">Swiss-grid artboards, design tokens, SVG layout generation, and CSS export.</p>
+                </div>
+                <div class="panel-toolbar">
+                  <button type="button" id="designer-preset-btn" class="btn btn-primary btn-sm">Generate Grid Preset (Ctrl+Enter)</button>
+                  <button type="button" id="designer-save-btn" class="btn btn-sm">Save Artboard (Ctrl+S)</button>
+                  <button type="button" id="designer-export-svg-btn" class="btn btn-sm">Export SVG</button>
+                  <button type="button" id="designer-export-css-btn" class="btn btn-sm">Export CSS</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="stack">
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Artboard Controls</h2>
+                    </div>
+                    <div class="grid-2">
+                      <label class="field">
+                        <span class="field-label">Active Artboard</span>
+                        <select id="designer-artboard-select" class="select"></select>
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Layout Preset</span>
+                        <select id="designer-preset-select" class="select">
+                          <option value="dashboard-cards">Dashboard Cards (12-col)</option>
+                          <option value="hero-split">Hero + Feature Split</option>
+                          <option value="sidebar-workspace">Sidebar Workspace</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="grid-2">
+                      <label class="field">
+                        <span class="field-label">Artboard Name</span>
+                        <input id="designer-name-input" class="input" type="text">
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Preset Title</span>
+                        <input id="designer-preset-title" class="input" type="text" value="Jarvis Precision Grid">
+                      </label>
+                    </div>
+                    <div class="grid-3">
+                      <label class="field">
+                        <span class="field-label">Width (px)</span>
+                        <input id="designer-width-input" class="input input-mono" type="number" min="200" max="4096">
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Height (px)</span>
+                        <input id="designer-height-input" class="input input-mono" type="number" min="200" max="4096">
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Background</span>
+                        <input id="designer-bg-input" class="input input-mono" type="text">
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Design Tokens &amp; Export</h2>
+                      <span id="designer-export-kind" class="pill">ready</span>
+                    </div>
+                    <pre id="designer-export-output" class="terminal-output">Use Export SVG or Export CSS to inspect generated code.</pre>
+                  </div>
+                </div>
+
+                <div class="card stack-sm">
+                  <div class="card-header">
+                    <h2 class="card-title">Live SVG Artboard Preview</h2>
+                    <span id="designer-elements-count" class="pill mono">0 elements</span>
+                  </div>
+                  <div id="designer-svg-stage" class="artboard-stage" aria-label="Artboard preview"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 3. Office Workspace Window -->
+        <div id="window-office" class="os-window" data-window-id="office" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Office" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group">
+              <span class="os-window-badge" aria-hidden="true"></span>
+              <span class="os-window-title">Office</span>
+            </div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <!-- 3. Office Workspace -->
+            <section
+              role="tabpanel"
+              id="panel-office"
+              class="workspace-panel"
+              aria-labelledby="tab-office"
+              hidden
+              aria-hidden="true"
+            >
+              <div class="panel-header">
+                <div>
+                  <h1 class="panel-title">Corporate &amp; Office Productivity</h1>
+                  <p class="panel-subtitle">Executive Markdown documents and reactive spreadsheet formula engine.</p>
+                </div>
+                <div class="panel-toolbar">
+                  <button type="button" id="office-save-btn" class="btn btn-sm">Save Doc &amp; Sheet (Ctrl+S)</button>
+                  <button type="button" id="office-eval-btn" class="btn btn-primary btn-sm">Evaluate Formulas (Ctrl+Enter)</button>
+                  <button type="button" id="office-export-md-btn" class="btn btn-sm">Export MD</button>
+                  <button type="button" id="office-export-csv-btn" class="btn btn-sm">Export CSV</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="card stack-sm">
+                  <div class="card-header">
+                    <h2 class="card-title">Executive Document</h2>
+                    <select id="office-doc-select" class="select" aria-label="Select document"></select>
+                  </div>
+                  <div class="grid-2">
+                    <label class="field">
+                      <span class="field-label">Document Title</span>
+                      <input id="office-doc-title" class="input" type="text">
+                    </label>
+                    <label class="field">
+                      <span class="field-label">Category</span>
+                      <input id="office-doc-category" class="input" type="text" value="executive">
+                    </label>
+                  </div>
+                  <label class="field">
+                    <span class="field-label">Markdown Content</span>
+                    <textarea id="office-doc-markdown" class="textarea code-editor"></textarea>
+                  </label>
+                </div>
+
+                <div class="stack">
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Reactive Spreadsheet</h2>
+                      <select id="office-sheet-select" class="select" aria-label="Select spreadsheet"></select>
+                    </div>
+                    <label class="field">
+                      <span class="field-label">Sheet Title</span>
+                      <input id="office-sheet-title" class="input" type="text">
+                    </label>
+                    <div id="office-sheet-grid-wrap"></div>
+                  </div>
+
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Document / Sheet Export</h2>
+                      <span id="office-export-kind" class="pill">ready</span>
+                    </div>
+                    <pre id="office-export-output" class="terminal-output">Click Export MD or Export CSV to inspect generated output.</pre>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 4. Security Workspace Window -->
+        <div id="window-security" class="os-window" data-window-id="security" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Security" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group">
+              <span class="os-window-badge" aria-hidden="true"></span>
+              <span class="os-window-title">Security</span>
+            </div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <!-- 4. Security Workspace -->
+            <section
+              role="tabpanel"
+              id="panel-security"
+              class="workspace-panel"
+              aria-labelledby="tab-security"
+              hidden
+              aria-hidden="true"
+            >
+              <div class="panel-header">
+                <div>
+                  <h1 class="panel-title">Authorized Ethical Security Suite</h1>
+                  <p class="panel-subtitle">Scope-guarded port scanning, HTTP header/CSP auditing, crypto inspection, and reports.</p>
+                </div>
+                <div class="panel-toolbar">
+                  <button type="button" id="sec-audit-btn" class="btn btn-primary btn-sm">Run Header Audit (Ctrl+Enter)</button>
+                  <button type="button" id="sec-scan-btn" class="btn btn-sm">Scan Ports</button>
+                  <button type="button" id="sec-save-report-btn" class="btn btn-sm">Save Audit Report (Ctrl+S)</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="stack">
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Authorized Scope &amp; Target Controls</h2>
+                      <span class="pill pill-ok">Scope Guard Active</span>
+                    </div>
+                    <label class="checkbox-row">
+                      <input id="sec-authorized-check" type="checkbox" checked>
+                      <span>I confirm explicit authorization to scan/audit the selected target</span>
+                    </label>
+                    <div class="grid-2">
+                      <label class="field">
+                        <span class="field-label">Port Scan Host</span>
+                        <input id="sec-scan-host" class="input input-mono" type="text" value="127.0.0.1">
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Ports (comma-separated)</span>
+                        <input id="sec-scan-ports" class="input input-mono" type="text" value="80,443,3000,4170,8080">
+                      </label>
+                    </div>
+                    <label class="field">
+                      <span class="field-label">Header Audit URL</span>
+                      <input id="sec-audit-url" class="input input-mono" type="url" placeholder="http://127.0.0.1:4170">
+                    </label>
+                    <form id="sec-add-target-form" class="row-wrap">
+                      <input id="sec-new-target-host" class="input input-mono" type="text" placeholder="Authorize host (e.g. 127.0.0.1)" required>
+                      <input id="sec-new-target-label" class="input" type="text" placeholder="Label (e.g. Local Lab)">
+                      <button type="submit" class="btn btn-sm">Authorize Target</button>
+                    </form>
+                    <ul id="sec-targets-list" class="list-stack" aria-label="Authorized security targets"></ul>
+                  </div>
+
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Crypto / Password / JWT Inspector</h2>
+                    </div>
+                    <form id="sec-crypto-form" class="stack-sm">
+                      <div class="grid-2">
+                        <label class="field">
+                          <span class="field-label">Inspection Mode</span>
+                          <select id="sec-crypto-mode" class="select">
+                            <option value="password">Password Entropy</option>
+                            <option value="jwt">JWT Token Claims &amp; Alg</option>
+                            <option value="hash">SHA-256 / SHA-512 Digest</option>
+                          </select>
+                        </label>
+                        <label class="field">
+                          <span class="field-label">Input Value</span>
+                          <input id="sec-crypto-input" class="input input-mono" type="text" placeholder="Enter password, JWT, or text">
+                        </label>
+                      </div>
+                      <button type="submit" class="btn btn-sm">Inspect Crypto</button>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="stack">
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Security Findings Output</h2>
+                      <span id="sec-status-pill" class="pill">ready</span>
+                    </div>
+                    <pre id="sec-output" class="terminal-output">Run a Header Audit, Port Scan, or Crypto Inspection to view structured findings.</pre>
+                  </div>
+
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Saved Security Reports</h2>
+                    </div>
+                    <ul id="sec-reports-list" class="list-stack" aria-label="Saved security reports"></ul>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 5. AI & Training Workspace Window -->
+        <div id="window-ai" class="os-window" data-window-id="ai" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="AI &amp; Training" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group">
+              <span class="os-window-badge" aria-hidden="true"></span>
+              <span class="os-window-title">AI &amp; Training</span>
+            </div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <!-- 5. AI Providers, Local Models & Training Workspace -->
+            <section
+              role="tabpanel"
+              id="panel-ai"
+              class="workspace-panel"
+              aria-labelledby="tab-ai"
+              hidden
+              aria-hidden="true"
+            >
+              <div class="panel-header">
+                <div>
+                  <h1 class="panel-title">AI Providers, Local Models &amp; Training</h1>
+                  <p class="panel-subtitle">Indian/low-cost/free/paid API routing with automatic fallback, local GGUF/Ollama models, and LoRA training.</p>
+                </div>
+                <div class="panel-toolbar">
+                  <button type="button" id="ai-refresh-btn" class="btn btn-sm">Refresh Registry</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="stack">
+                  <!-- Smart Router Card -->
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Smart AI Router &amp; Fallback Test</h2>
+                    </div>
+                    <label class="field">
+                      <span class="field-label">Prompt</span>
+                      <textarea id="ai-route-prompt" class="textarea" placeholder="Summarize system health or test fallback routing...">Verify local and sovereign AI routing readiness.</textarea>
+                    </label>
+                    <div class="grid-2">
+                      <label class="field">
+                        <span class="field-label">Routing Strategy</span>
+                        <select id="ai-route-strategy" class="select">
+                          <option value="priority">Priority Order</option>
+                          <option value="indian-sovereign">Indian Sovereign First (Sarvam / Krutrim / Bhashini)</option>
+                          <option value="lowest-cost">Lowest Cost</option>
+                          <option value="lowest-latency">Lowest Latency</option>
+                          <option value="local-first">Local First</option>
+                        </select>
+                      </label>
+                      <label class="field">
+                        <span class="field-label">Preferred Provider (optional)</span>
+                        <select id="ai-route-preferred" class="select">
+                          <option value="">Auto-select by strategy</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="row-wrap">
+                      <button type="button" id="ai-route-run-btn" class="btn btn-primary btn-sm">Route Prompt (Ctrl+Enter)</button>
+                    </div>
+                    <pre id="ai-route-result" class="terminal-output">Ready to route across configured providers with circuit-breaker fallback.</pre>
+                  </div>
+
+                  <!-- Add Custom Provider Form -->
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Add Custom / Favorite AI API</h2>
+                    </div>
+                    <form id="ai-add-provider-form" class="stack-sm">
+                      <div class="grid-2">
+                        <label class="field">
+                          <span class="field-label">Provider Name</span>
+                          <input id="ai-prov-name" name="name" class="input" type="text" placeholder="My Custom Endpoint" required>
+                        </label>
+                        <label class="field">
+                          <span class="field-label">Dialect / Kind</span>
+                          <select id="ai-prov-kind" name="kind" class="select">
+                            <option value="openai-compat">OpenAI-Compatible</option>
+                            <option value="sarvam">Sarvam AI</option>
+                            <option value="krutrim">Ola Krutrim</option>
+                            <option value="bhashini">Bhashini</option>
+                            <option value="gemini">Gemini</option>
+                            <option value="ollama">Ollama</option>
+                            <option value="custom">Custom</option>
+                          </select>
+                        </label>
+                      </div>
+                      <div class="grid-2">
+                        <label class="field">
+                          <span class="field-label">Base URL</span>
+                          <input id="ai-prov-url" name="baseUrl" class="input input-mono" type="url" placeholder="https://api.example.com/v1" required>
+                        </label>
+                        <label class="field">
+                          <span class="field-label">Model ID</span>
+                          <input id="ai-prov-model" name="model" class="input input-mono" type="text" placeholder="sarvam-m" required>
+                        </label>
+                      </div>
+                      <div class="grid-3">
+                        <label class="field">
+                          <span class="field-label">Tier</span>
+                          <select id="ai-prov-tier" name="tier" class="select">
+                            <option value="low-cost">low-cost</option>
+                            <option value="free">free</option>
+                            <option value="paid">paid</option>
+                            <option value="local">local</option>
+                            <option value="custom">custom</option>
+                          </select>
+                        </label>
+                        <label class="field">
+                          <span class="field-label">Region</span>
+                          <select id="ai-prov-region" name="region" class="select">
+                            <option value="IN">IN (India)</option>
+                            <option value="GLOBAL">GLOBAL</option>
+                            <option value="LOCAL">LOCAL</option>
+                          </select>
+                        </label>
+                        <label class="field">
+                          <span class="field-label">Priority</span>
+                          <input id="ai-prov-priority" name="priority" class="input input-mono" type="number" value="50">
+                        </label>
+                      </div>
+                      <div class="grid-2">
+                        <label class="field">
+                          <span class="field-label">API Key (encrypted at rest)</span>
+                          <input id="ai-prov-apikey" name="apiKey" class="input input-mono" type="password" autocomplete="off" placeholder="Optional for local endpoints">
+                        </label>
+                        <label class="field">
+                          <span class="field-label">Cost / 1K tokens</span>
+                          <input id="ai-prov-cost" name="costPer1k" class="input input-mono" type="number" step="0.0001" value="0">
+                        </label>
+                      </div>
+                      <button type="submit" class="btn btn-sm">Add AI Provider</button>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="stack">
+                  <!-- Provider Registry -->
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Provider Registry</h2>
+                      <span class="small-note">Encrypted API keys never returned in plaintext</span>
+                    </div>
+                    <div id="ai-provider-list" class="stack-sm"></div>
+                  </div>
+
+                  <!-- Local Model Manager -->
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Local AI Models</h2>
+                      <span id="ai-ram-budget-label" class="pill mono">RAM: 0 / 8192 MB</span>
+                    </div>
+                    <form id="ai-install-model-form" class="row-wrap">
+                      <input id="ai-model-name-input" class="input input-mono" type="text" placeholder="Model name (e.g. indic-mini-2b)" required>
+                      <input id="ai-model-ram-input" class="input input-mono" type="number" min="256" max="8192" value="1024" aria-label="RAM MB">
+                      <button type="submit" class="btn btn-sm">Install Local Model</button>
+                    </form>
+                    <div id="ai-local-models-list" class="stack-sm"></div>
+                    <pre id="ai-local-infer-output" class="terminal-output">Load a local model and click Infer to run offline inference.</pre>
+                  </div>
+
+                  <!-- AI Training Manager -->
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">AI Training Workflows (LoRA / SFT)</h2>
+                    </div>
+                    <form id="ai-start-training-form" class="stack-sm">
+                      <div class="grid-3">
+                        <label class="field">
+                          <span class="field-label">Job Name</span>
+                          <input id="ai-train-name" class="input" type="text" value="jarvis-lora-adapt" required>
+                        </label>
+                        <label class="field">
+                          <span class="field-label">Dataset</span>
+                          <select id="ai-train-dataset" class="select"></select>
+                        </label>
+                        <label class="field">
+                          <span class="field-label">Method</span>
+                          <select id="ai-train-method" class="select">
+                            <option value="LoRA">LoRA</option>
+                            <option value="QLoRA">QLoRA</option>
+                            <option value="SFT">SFT</option>
+                          </select>
+                        </label>
+                      </div>
+                      <div class="grid-3">
+                        <label class="field">
+                          <span class="field-label">Base Model</span>
+                          <input id="ai-train-base" class="input input-mono" type="text" value="sarvam-2b-q4_k_m">
+                        </label>
+                        <label class="field">
+                          <span class="field-label">LoRA Rank</span>
+                          <input id="ai-train-rank" class="input input-mono" type="number" value="16" min="4" max="128">
+                        </label>
+                        <label class="field">
+                          <span class="field-label">Total Steps</span>
+                          <input id="ai-train-steps" class="input input-mono" type="number" value="10" min="1" max="200">
+                        </label>
+                      </div>
+                      <button type="submit" class="btn btn-sm">Start Training Job</button>
+                    </form>
+                    <div id="ai-training-jobs-list" class="stack-sm"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 6. System & Apps Workspace Window -->
+        <div id="window-system" class="os-window" data-window-id="system" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="System &amp; Apps" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group">
+              <span class="os-window-badge" aria-hidden="true"></span>
+              <span class="os-window-title">System &amp; Apps</span>
+            </div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <!-- 6. System, OS Pain-Point Solutions & External Apps -->
+            <section
+              role="tabpanel"
+              id="panel-system"
+              class="workspace-panel"
+              aria-labelledby="tab-system"
+              hidden
+              aria-hidden="true"
+            >
+              <div class="panel-header">
+                <div>
+                  <h1 class="panel-title">System Health, OS Solutions &amp; External Apps</h1>
+                  <p class="panel-subtitle">Zero-bloat telemetry guard, direct-process metrics, researched OS solutions, and private external app launcher.</p>
+                </div>
+                <div class="panel-toolbar">
+                  <button type="button" id="sys-refresh-btn" class="btn btn-sm">Refresh System (Ctrl+Enter)</button>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="stack">
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Privacy &amp; Direct-Process Telemetry</h2>
+                      <label class="checkbox-row">
+                        <input id="sys-airgap-toggle" type="checkbox">
+                        <span>Air-Gap Mode</span>
+                      </label>
+                    </div>
+                    <div id="sys-privacy-summary" class="stack-sm"></div>
+                  </div>
+
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">Researched Cross-OS Pain-Point Solutions</h2>
+                    </div>
+                    <div id="sys-os-solutions" class="stack-sm"></div>
+                  </div>
+                </div>
+
+                <div class="stack">
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">External &amp; Private App Launcher</h2>
+                    </div>
+                    <form id="ext-app-register-form" class="stack-sm">
+                      <div class="grid-2">
+                        <label class="field">
+                          <span class="field-label">App Name</span>
+                          <input id="ext-app-name" class="input" type="text" placeholder="Private Tool" required>
+                        </label>
+                        <label class="field">
+                          <span class="field-label">Executable / Command</span>
+                          <input id="ext-app-command" class="input input-mono" type="text" placeholder="node" required>
+                        </label>
+                      </div>
+                      <div class="grid-2">
+                        <label class="field">
+                          <span class="field-label">Args (space-separated)</span>
+                          <input id="ext-app-args" class="input input-mono" type="text" placeholder="-v">
+                        </label>
+                        <label class="field">
+                          <span class="field-label">Category</span>
+                          <input id="ext-app-category" class="input" type="text" value="private">
+                        </label>
+                      </div>
+                      <button type="submit" class="btn btn-sm">Register External App</button>
+                    </form>
+                    <div id="ext-apps-list" class="stack-sm"></div>
+                  </div>
+
+                  <div class="card stack-sm">
+                    <div class="card-header">
+                      <h2 class="card-title">External App Lifecycle &amp; Output</h2>
+                      <span id="ext-app-run-status" class="pill">idle</span>
+                    </div>
+                    <pre id="ext-app-run-output" class="terminal-output">Launch a registered external app to inspect PID, exit code, stdout, and stderr.</pre>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 7. 4-Split Multi-OS Desk Window -->
+        <div id="window-multios" class="os-window" data-window-id="multios" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="4-Split Multi-OS" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group">
+              <span class="os-window-badge" aria-hidden="true"></span>
+              <span class="os-window-title">4-Split Multi-OS</span>
+            </div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <!-- 7. 4-Split Multi-OS Desk & AI Permission Vault -->
+            <section role="tabpanel" id="panel-multios" aria-labelledby="tab-multios" hidden aria-hidden="true" class="workspace-panel stack">
+              <div class="workspace-header">
+                <div>
+                  <h1 class="workspace-title">4-Split Multi-OS Desk &amp; AI Vault</h1>
+                  <p class="small-note">Shift between Windows, Linux, iOS/Mobile, and Raspberry Pi panes tailored for Dev, New-Dev, Ethical Hacker, or Office Worker.</p>
+                </div>
+                <div class="row-wrap">
+                  <div id="multios-mode-buttons" class="row-wrap" aria-label="Desk role switcher"></div>
+                  <select id="multios-layout-select" class="input input-sm" aria-label="Multi-OS split layout">
+                    <option value="4-split">4-Split (2×2)</option>
+                    <option value="2-split">2-Split</option>
+                    <option value="single">Single Focus</option>
+                  </select>
+                </div>
+              </div>
+              <div class="card stack-sm">
+                <div id="multios-split-grid" class="multios-grid" data-layout="4-split"></div>
+              </div>
+
+              <div class="card stack-sm">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">AI Permission Gate &amp; Payment / Personal Vault</h2>
+                    <p class="small-note">AI asks permission for PC actions, while Payment (cards, UPI, banking) and Personal Vault data are permanently invisible to AI.</p>
+                  </div>
+                  <span id="vault-blocked-count" class="pill">0 blocked</span>
+                </div>
+
+                <div class="row-between">
+                  <label class="row-wrap">
+                    <input type="checkbox" id="vault-ask-toggle" checked>
+                    <span>Require explicit permission before AI runs PC actions</span>
+                  </label>
+                  <span class="pill mono">LOCKED FROM AI: Payment · UPI · Cards · PersonalVault · .env</span>
+                </div>
+
+                <form id="vault-test-form" class="row-wrap">
+                  <input id="vault-test-target" type="text" class="input" placeholder="Test AI access path (e.g. PersonalVault/id.txt or checkout/upi or workspace/app.js)">
+                  <button type="submit" class="btn btn-sm">Check AI Policy</button>
+                </form>
+                <div id="vault-test-result" class="small-note mono"></div>
+
+                <ul id="vault-pending-list" class="list" aria-label="Pending AI permission requests"></ul>
+              </div>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 8. Privacy Vault Dedicated Window (plain <section>) -->
+        <div id="window-vault" class="os-window" data-window-id="vault" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Privacy Vault" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group">
+              <span class="os-window-badge" aria-hidden="true"></span>
+              <span class="os-window-title">Privacy Vault</span>
+            </div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <section id="panel-vault" class="workspace-panel" aria-label="Privacy Vault" hidden></section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 9. Phone Companion Dedicated Window (plain <section>) -->
+        <div id="window-companion" class="os-window" data-window-id="companion" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Phone Companion" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group">
+              <span class="os-window-badge" aria-hidden="true"></span>
+              <span class="os-window-title">Phone Companion</span>
+            </div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg>
+              </button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg>
+              </button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg>
+              </button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <section id="panel-companion" class="workspace-panel" aria-label="Phone Companion" hidden></section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div>
+          <div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- Window: File Explorer -->
+        <div class="os-window" id="win-explorer" data-win-id="explorer" role="dialog" aria-label="File Explorer" hidden>
+          <div class="os-window-titlebar" data-win-drag="explorer">
+            <span class="os-window-title">File Explorer</span>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize (hover for Snap)"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <section id="panel-explorer" class="workspace-panel stack" aria-label="File Explorer" hidden>
+              <div class="workspace-header">
+                <div><h1 class="workspace-title">File Explorer</h1><p class="small-note">Browse workspace files and inspect PersonalVault isolation.</p></div>
+                <button type="button" id="explorer-refresh-btn" class="btn btn-sm">Refresh</button>
+              </div>
+              <form id="explorer-new-form" class="row-wrap">
+                <input id="explorer-new-name" type="text" class="input" placeholder="New file name (e.g. notes.txt)">
+                <button type="submit" class="btn btn-primary btn-sm">Create File</button>
+              </form>
+              <div class="grid-2">
+                <ul id="explorer-file-list" class="list"></ul>
+                <pre id="explorer-preview" class="terminal-output">Select a file to preview its contents.</pre>
+              </div>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- Window: Terminal -->
+        <div class="os-window" id="win-terminal" data-win-id="terminal" role="dialog" aria-label="Terminal" hidden>
+          <div class="os-window-titlebar" data-win-drag="terminal">
+            <span class="os-window-title">Terminal</span>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize (hover for Snap)"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <section id="panel-terminal" class="workspace-panel stack" aria-label="Terminal" hidden>
+              <div class="workspace-header">
+                <div><h1 class="workspace-title">Jarvis Terminal</h1><p class="small-note">Direct-process sandboxed shell (Node, Python, Git, QEMU).</p></div>
+                <div class="row-wrap">
+                  <button type="button" class="btn btn-sm" data-terminal-cmd="whoami">whoami</button>
+                  <button type="button" class="btn btn-sm" data-terminal-cmd="dir">dir</button>
+                  <button type="button" class="btn btn-sm" data-terminal-cmd="ipconfig">ipconfig</button>
+                  <button type="button" class="btn btn-sm" data-terminal-cmd="node -v">node -v</button>
+                  <button type="button" class="btn btn-sm" data-terminal-cmd="python --version">python --version</button>
+                </div>
+              </div>
+              <form id="terminal-form" class="row-wrap">
+                <input id="terminal-input" type="text" class="input mono" placeholder="Enter Windows or dev command (e.g. dir, whoami, ipconfig, node -v)...">
+                <button type="submit" class="btn btn-primary btn-sm">Run</button>
+              </form>
+              <pre id="terminal-output" class="terminal-output">Jarvis Terminal ready.</pre>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- Window: Notepad -->
+        <div class="os-window" id="win-notepad" data-win-id="notepad" role="dialog" aria-label="Notepad" hidden>
+          <div class="os-window-titlebar" data-win-drag="notepad">
+            <span class="os-window-title">Notepad</span>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize (hover for Snap)"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <section id="panel-notepad" class="workspace-panel stack" aria-label="Notepad" hidden>
+              <div class="workspace-header">
+                <div><h1 class="workspace-title">Notepad</h1><p id="notepad-status" class="small-note">Quick notes saved directly to workspace.</p></div>
+                <button type="button" id="notepad-save-btn" class="btn btn-primary btn-sm">Save</button>
+              </div>
+              <input id="notepad-path" type="text" class="input mono" value="notes.txt" aria-label="Notepad file name">
+              <textarea id="notepad-content" class="textarea mono" rows="12" placeholder="Write notes or code..."></textarea>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- Window: Calculator -->
+        <div class="os-window" id="win-calculator" data-win-id="calculator" role="dialog" aria-label="Calculator" hidden>
+          <div class="os-window-titlebar" data-win-drag="calculator">
+            <span class="os-window-title">Calculator</span>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize (hover for Snap)"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <section id="panel-calculator" class="workspace-panel stack" aria-label="Calculator" hidden>
+              <h1 class="workspace-title">Calculator</h1>
+              <div id="calc-display" class="calc-display mono">0</div>
+              <div id="calc-buttons" class="calc-grid">
+                <button type="button" class="btn" data-calc="C">C</button><button type="button" class="btn" data-calc="(">(</button><button type="button" class="btn" data-calc=")">)</button><button type="button" class="btn" data-calc="/">÷</button>
+                <button type="button" class="btn" data-calc="7">7</button><button type="button" class="btn" data-calc="8">8</button><button type="button" class="btn" data-calc="9">9</button><button type="button" class="btn" data-calc="*">×</button>
+                <button type="button" class="btn" data-calc="4">4</button><button type="button" class="btn" data-calc="5">5</button><button type="button" class="btn" data-calc="6">6</button><button type="button" class="btn" data-calc="-">−</button>
+                <button type="button" class="btn" data-calc="1">1</button><button type="button" class="btn" data-calc="2">2</button><button type="button" class="btn" data-calc="3">3</button><button type="button" class="btn" data-calc="+">+</button>
+                <button type="button" class="btn" data-calc="0">0</button><button type="button" class="btn" data-calc=".">.</button><button type="button" class="btn" data-calc="BACK">⌫</button><button type="button" class="btn btn-primary" data-calc="=">=</button>
+              </div>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- Window: Brave Browser -->
+        <div class="os-window" id="win-brave" data-win-id="brave" role="dialog" aria-label="Brave Browser" hidden>
+          <div class="os-window-titlebar" data-win-drag="brave">
+            <span class="os-window-title">Brave Browser — Shields Up</span>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize (hover for Snap)"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <section id="panel-brave" class="workspace-panel stack" aria-label="Brave Browser" hidden>
+              <div class="workspace-header">
+                <div><h1 class="workspace-title">Brave Browser</h1><p id="brave-status" class="small-note">Trackers &amp; Ads Blocked · Zero Telemetry</p></div>
+                <button type="button" id="brave-launch-host-btn" class="btn btn-primary btn-sm">Launch Real Brave on PC</button>
+              </div>
+              <form id="brave-nav-form" class="row-wrap">
+                <input id="brave-url-input" type="text" class="input" value="https://search.brave.com" aria-label="Brave URL">
+                <button type="submit" class="btn btn-sm">Go</button>
+                <button type="button" class="btn btn-sm" data-browser-bookmark="brave" data-url="https://search.brave.com">Brave Search</button>
+                <button type="button" class="btn btn-sm" data-browser-bookmark="brave" data-url="/companion">Companion</button>
+              </form>
+              <iframe id="brave-frame" class="browser-frame" title="Brave Browser Viewport" sandbox="allow-forms allow-same-origin" src="about:blank"></iframe>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- Window: Tor Browser -->
+        <div class="os-window" id="win-tor" data-win-id="tor" role="dialog" aria-label="Tor Browser" hidden>
+          <div class="os-window-titlebar" data-win-drag="tor">
+            <span class="os-window-title">Tor Browser — Onion Routing</span>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize (hover for Snap)"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body">
+            <section id="panel-tor" class="workspace-panel stack" aria-label="Tor Browser" hidden>
+              <div class="workspace-header">
+                <div><h1 class="workspace-title">Tor Browser</h1><p id="tor-status" class="small-note">Onion Circuit: Guard → Middle → Exit · No History</p></div>
+                <button type="button" id="tor-launch-host-btn" class="btn btn-primary btn-sm">Launch Real Tor Browser on PC</button>
+              </div>
+              <form id="tor-nav-form" class="row-wrap">
+                <input id="tor-url-input" type="text" class="input" value="https://check.torproject.org" aria-label="Tor URL">
+                <button type="submit" class="btn btn-sm">Go</button>
+                <button type="button" class="btn btn-sm" data-browser-bookmark="tor" data-url="https://check.torproject.org">Check Tor</button>
+                <button type="button" class="btn btn-sm" data-browser-bookmark="tor" data-url="https://duckduckgo.com">DuckDuckGo</button>
+              </form>
+              <iframe id="tor-frame" class="browser-frame" title="Tor Browser Viewport" sandbox="allow-forms allow-same-origin" src="about:blank"></iframe>
+            </section>
+          </div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <div id="snap-preview-overlay" class="snap-preview-overlay" hidden aria-hidden="true"></div>
+
+        <div id="snap-layout-flyout" class="snap-layout-flyout" role="menu" aria-label="Snap layouts" hidden>
+          <div class="snap-flyout-title">Snap Layout</div>
+          <div class="snap-zone-grid">
+            <button type="button" role="menuitem" class="snap-zone-btn" data-snap-zone="left">Left Half</button>
+            <button type="button" role="menuitem" class="snap-zone-btn" data-snap-zone="right">Right Half</button>
+            <button type="button" role="menuitem" class="snap-zone-btn" data-snap-zone="top-left">Top-Left (2×2)</button>
+            <button type="button" role="menuitem" class="snap-zone-btn" data-snap-zone="top-right">Top-Right (2×2)</button>
+            <button type="button" role="menuitem" class="snap-zone-btn" data-snap-zone="bottom-left">Bottom-Left (2×2)</button>
+            <button type="button" role="menuitem" class="snap-zone-btn" data-snap-zone="bottom-right">Bottom-Right (2×2)</button>
+            <button type="button" role="menuitem" class="snap-zone-btn snap-zone-btn-full" data-snap-zone="maximized">Maximize Full Work Area</button>
+            <button type="button" role="menuitem" class="snap-zone-btn snap-zone-btn-accent" data-snap-action="4-split-all">2×2 4-Split Tile</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="desktop-context-menu" class="context-menu" role="menu" aria-label="Desktop context menu" hidden></div>
+
+      <!-- Start Menu -->
+      <div id="start-menu" class="start-menu" role="dialog" aria-label="Start Menu" hidden>
+        <div class="start-menu-header">
+          <h2 class="start-menu-heading">Jarvis OS</h2>
+          <span class="pill mono">Direct-Process Shell</span>
+        </div>
+
+        <label class="field">
+          <span class="field-label sr-only">Search Start Menu</span>
+          <input id="start-menu-search" class="input" type="search" placeholder="Search apps, tools, or commands..." autocomplete="off">
+        </label>
+
+        <div>
+          <h3 class="start-menu-section-title">Pinned Apps</h3>
+          <div id="start-menu-pinned" class="start-menu-pinned"></div>
+        </div>
+
+        <div>
+          <h3 class="start-menu-section-title">Desk Role Switcher</h3>
+          <div id="start-menu-desk-roles" class="start-menu-desk-roles"></div>
+        </div>
+
+        <div id="start-menu-power" class="start-menu-power">
+          <div class="row-wrap">
+            <button type="button" id="start-failover-btn" class="btn btn-sm">Prepare Phone Failover</button>
+            <button type="button" id="start-show-desktop-btn" class="btn btn-sm">Show Desktop</button>
+            <button type="button" id="start-mode-toggle-btn" class="btn btn-sm">Switch Mode</button>
+          </div>
+          <span id="start-power-status" class="small-note mono">Continuity Ready</span>
+        </div>
+      </div>
+
+      <!-- Quick Settings Flyout -->
+      <div id="quick-settings-flyout" class="quick-settings-flyout" role="dialog" aria-label="Quick Settings" hidden>
+        <div class="row-between">
+          <strong class="card-title">Quick Settings</strong>
+          <span class="pill mono">Local Shell</span>
+        </div>
+
+        <div class="qs-grid">
+          <button type="button" id="qs-mode-toggle" class="qs-tile" role="switch" aria-checked="false">
+            <span>Hacker Mode</span>
+            <span class="pill">Off</span>
+          </button>
+          <button type="button" id="qs-snap-4split-btn" class="qs-tile">
+            <span>4-Split Tile</span>
+            <span class="pill">2×2</span>
+          </button>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="qs-airgap-toggle">
+          <span>Air-Gap Mode (Block Non-Loopback Network)</span>
+        </label>
+
+        <div class="grid-2">
+          <label class="field">
+            <span class="field-label">Visual Theme</span>
+            <select id="qs-theme-select" class="select">
+              <option value="slate">Slate</option>
+              <option value="paper">Paper</option>
+              <option value="high-contrast">High-Contrast</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">UI Scale</span>
+            <select id="qs-font-scale-select" class="select">
+              <option value="1">100%</option>
+              <option value="1.125">112.5%</option>
+              <option value="1.25">125%</option>
+              <option value="1.4">140%</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="qs-reduced-motion-toggle">
+          <span>Reduced Motion</span>
+        </label>
+      </div>
+    </main>
+
+    <!-- Windows 11-Style Bottom Taskbar -->
+    <header role="banner" id="os-topbar" class="taskbar">
+      <div class="taskbar-left">
+        <button
+          type="button"
+          id="btn-start-menu"
+          class="taskbar-start-btn"
+          data-testid="start-menu-btn"
+          aria-expanded="false"
+          aria-controls="start-menu"
+          aria-label="Start Menu"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="0.8"></rect>
+            <rect x="9" y="1.5" width="5.5" height="5.5" rx="0.8"></rect>
+            <rect x="1.5" y="9" width="5.5" height="5.5" rx="0.8"></rect>
+            <rect x="9" y="9" width="5.5" height="5.5" rx="0.8"></rect>
+          </svg>
+          <span>Start</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-command-palette"
+          class="command-trigger"
+          aria-keyshortcuts="Control+K Control+Shift+P"
+        >
+          <span>Command Bar</span>
+          <kbd class="kbd-chip">Ctrl+K</kbd>
+        </button>
+      </div>
+
+      <div id="taskbar-windows" class="taskbar-windows" role="toolbar" aria-label="Open windows"></div>
+
+      <div id="system-tray" class="system-tray">
+        <button
+          type="button"
+          id="btn-mode-switcher"
+          class="mode-switcher-btn"
+          data-testid="mode-switcher"
+          aria-label="Toggle workspace mode"
+          title="Switch between Windows 11 and Hacker Mode (Alt+M)"
+        >Win11</button>
+
+        <button type="button" id="privacy-status-badge" class="status-badge status-badge-ok" title="Open Privacy Vault">
+          <span class="status-dot status-dot-ok" aria-hidden="true"></span>
+          <span>Zero Telemetry · Vault Lock</span>
+        </button>
+
+        <button type="button" id="active-provider-badge" class="status-badge" title="Open AI &amp; Training">
+          <span class="status-dot status-dot-accent" aria-hidden="true"></span>
+          <span>AI: local-jarvis-core</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-timeline-toggle"
+          class="taskbar-icon-btn"
+          aria-expanded="false"
+          aria-controls="execution-drawer"
+          title="Toggle Execution Timeline"
+        >Activity</button>
+
+        <button
+          type="button"
+          id="btn-a11y-panel"
+          class="taskbar-icon-btn"
+          aria-keyshortcuts="F1 Alt+A"
+          title="Accessibility &amp; Shortcuts (F1)"
+        >
+          <span>A11y</span>
+          <kbd class="kbd-chip">F1</kbd>
+        </button>
+
+        <button
+          type="button"
+          id="btn-quick-settings"
+          class="taskbar-icon-btn"
+          aria-expanded="false"
+          aria-controls="quick-settings-flyout"
+          title="Quick Settings"
+        >Quick Settings</button>
+
+        <div id="taskbar-clock" class="taskbar-clock" aria-label="System clock">00:00</div>
+      </div>
+    </header>
+
+    <aside role="complementary" aria-label="Jarvis Execution Timeline" id="execution-drawer" class="execution-drawer" hidden>
+      <div class="drawer-section">
+        <div class="card-header">
+          <h2 class="drawer-heading">Jarvis Execution Timeline</h2>
+          <span id="automation-run-status" class="pill">standby</span>
+        </div>
+        <form id="drawer-quick-command-form" class="stack-sm">
+          <label class="field">
+            <span class="field-label">Quick Jarvis Automation</span>
+            <input id="drawer-command-input" class="input" type="text" placeholder="e.g. create executive brief and budget sheet">
+          </label>
+          <button type="submit" class="btn btn-primary btn-sm">Automate</button>
+        </form>
+        <ul id="automation-steps-list" class="timeline-list" aria-label="Automation execution steps">
+          <li class="timeline-item">
+            <div class="timeline-item-header">
+              <span class="timeline-title">Ready</span>
+              <span class="pill">Ctrl+K</span>
+            </div>
+            <div class="timeline-detail">Press Ctrl+K or enter a natural-language task to run automated workflows.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="drawer-section">
+        <h2 class="drawer-heading">Accessibility Announcements</h2>
+        <ul id="a11y-announcement-log" class="a11y-log-list" aria-label="Accessibility announcement log"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="palette-title"
+    id="command-palette-modal"
+    class="modal-backdrop"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="palette-title" class="modal-title">Jarvis Command Palette</h2>
+        <button type="button" id="palette-close-btn" class="btn btn-sm" aria-label="Close command palette">Esc</button>
+      </div>
+
+      <form id="command-palette-form" class="stack-sm">
+        <label class="field">
+          <span class="field-label">Natural-Language OS Command (Nothing Manual)</span>
+          <input
+            id="command-input"
+            type="text"
+            class="input"
+            aria-label="Jarvis command input"
+            placeholder="Describe any Dev, Designer, Office, Security, AI, or App task..."
+            autocomplete="off"
+          >
+        </label>
+        <div class="row-wrap">
+          <button type="submit" id="command-run-btn" class="btn btn-primary">Execute</button>
+          <span class="small-note mono">Enter / Ctrl+Enter to execute · Esc to close</span>
+        </div>
+      </form>
+
+      <div class="stack-sm">
+        <span class="field-label">Quick Presets</span>
+        <div class="preset-chips" id="palette-presets">
+          <button type="button" class="btn btn-sm" data-command="create calculator module and run tests">Dev: Scaffold + Test</button>
+          <button type="button" class="btn btn-sm" data-command="design minimalist dashboard layout and export svg">Designer: Grid + SVG</button>
+          <button type="button" class="btn btn-sm" data-command="create executive brief and budget sheet">Office: Brief + Sheet</button>
+          <button type="button" class="btn btn-sm" data-command="audit security headers and ports on localhost">Security: Local Audit</button>
+          <button type="button" class="btn btn-sm" data-command="route query using Indian low-cost provider">AI: Sovereign Route</button>
+          <button type="button" class="btn btn-sm" data-command="run full workspace readiness check">OS: Full Readiness Check</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessibility & Shortcuts Modal -->
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="a11y-title"
+    id="a11y-modal"
+    class="modal-backdrop"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="a11y-title" class="modal-title">Accessibility &amp; Windows Keyboard Shortcuts</h2>
+        <button type="button" id="a11y-close-btn" class="btn btn-sm" aria-label="Close accessibility modal">Esc</button>
+      </div>
+
+      <div class="grid-2">
+        <label class="field">
+          <span class="field-label">Visual Theme</span>
+          <select id="a11y-theme-select" class="select">
+            <option value="slate">Slate (Default Matte Workstation)</option>
+            <option value="paper">Paper (Light Swiss Grid)</option>
+            <option value="high-contrast">High-Contrast (WCAG AAA)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Text / UI Scale</span>
+          <select id="a11y-font-scale-select" class="select">
+            <option value="1">100% (1.0x)</option>
+            <option value="1.125">112.5% (1.125x)</option>
+            <option value="1.25">125% (1.25x)</option>
+            <option value="1.4">140% (1.4x)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row-wrap">
+        <label class="checkbox-row">
+          <input id="a11y-reduced-motion-toggle" type="checkbox">
+          <span>Reduced Motion (zero transitions)</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="a11y-sr-hints-toggle" type="checkbox" checked>
+          <span>Screen Reader Status Announcements</span>
+        </label>
+      </div>
+
+      <div class="stack-sm">
+        <h3 class="card-title">Windows-Compatible Keyboard Shortcut Map</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Shortcut</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">Ctrl+K / Ctrl+Shift+P</td><td>Open Command Palette</td></tr>
+            <tr><td class="mono">Alt+1 .. Alt+7</td><td>Open / Focus Workspace Window (1–7)</td></tr>
+            <tr><td class="mono">Alt+ArrowRight / Alt+PageDown</td><td>Next Workspace Window</td></tr>
+            <tr><td class="mono">Alt+ArrowLeft / Alt+PageUp</td><td>Previous Workspace Window</td></tr>
+            <tr><td class="mono">Alt+M</td><td>Toggle Windows 11 / Hacker Mode</td></tr>
+            <tr><td class="mono">Ctrl+S</td><td>Save Active Workspace</td></tr>
+            <tr><td class="mono">Ctrl+Enter</td><td>Execute Primary Action / Command</td></tr>
+            <tr><td class="mono">F1 / Alt+A</td><td>Toggle Accessibility &amp; Shortcuts Modal</td></tr>
+            <tr><td class="mono">Alt+H</td><td>Toggle High-Contrast Theme</td></tr>
+            <tr><td class="mono">Escape</td><td>Close Active Flyout / Dialog &amp; Restore Focus</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen Reader Live Regions -->
+  <div id="sr-announcer-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="sr-announcer-assertive" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

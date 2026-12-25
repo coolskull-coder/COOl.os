@@ -1,0 +1,114 @@
+/* Jarvis OS — Tactical Hacker Mode Workspace Theme (Isolated Extension Layer)
+ * Future custom reference designs can replace this file & public/js/modes/hacker-mode.js
+ * without touching core Window Manager, Taskbar, Start Menu, or application logic.
+ * Strictly scoped with :not([data-theme="high-contrast"]) so Alt+H WCAG AAA always wins.
+ */
+
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) {
+  --bg-canvas: #050907;
+  --bg-surface: #08100C;
+  --bg-elevated: #0D1812;
+  --bg-inset: #030604;
+  --border-hairline: rgba(0, 255, 156, 0.22);
+  --border-strong: rgba(0, 255, 156, 0.45);
+  --text-primary: #D4FFE9;
+  --text-secondary: #7ED9B4;
+  --text-muted: #4C8C71;
+  --accent: #00FF9C;
+  --accent-hover: #52FFB8;
+  --accent-subtle: rgba(0, 255, 156, 0.14);
+  --accent-contrast: #03110B;
+  --ok: #00FF9C;
+  --ok-subtle: rgba(0, 255, 156, 0.14);
+  --warn: #FFD166;
+  --warn-subtle: rgba(255, 209, 102, 0.14);
+  --danger: #FF4D6D;
+  --danger-subtle: rgba(255, 77, 109, 0.16);
+  --surface-glass: rgba(6, 14, 10, 0.9);
+  --surface-taskbar: rgba(4, 9, 7, 0.96);
+  --surface-flyout: rgba(6, 13, 10, 0.97);
+  --titlebar-bg: rgba(7, 16, 12, 0.98);
+  --titlebar-focused-bg: rgba(10, 26, 19, 0.99);
+  --window-shadow: 0 10px 28px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(0, 255, 156, 0.18);
+  --window-shadow-focused: 0 18px 46px rgba(0, 0, 0, 0.85), 0 0 22px rgba(0, 255, 156, 0.22);
+  --window-radius: 2px;
+  --flyout-radius: 3px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  color-scheme: dark;
+}
+
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) #main-content.desktop-canvas {
+  background-color: #050907;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 255, 156, 0.04) 0px,
+      rgba(0, 255, 156, 0.04) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(rgba(0, 255, 156, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(0, 255, 156, 0.1), transparent 70%);
+  background-size: 100% 4px, 32px 32px, 32px 32px, 100% 100%;
+}
+
+html[data-workspace-mode="hacker"][data-wallpaper="aurora"]:not([data-theme="high-contrast"]) #main-content.desktop-canvas {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 229, 255, 0.035) 0px,
+      rgba(0, 229, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(ellipse 65% 45% at 30% 35%, rgba(0, 229, 255, 0.14), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 75% 68%, rgba(0, 255, 156, 0.12), transparent 65%),
+    linear-gradient(160deg, #030807 0%, #06120E 60%, #040908 100%);
+  background-size: 100% 4px, 100% 100%, 100% 100%, 100% 100%;
+}
+
+html[data-workspace-mode="hacker"][data-wallpaper="grid"]:not([data-theme="high-contrast"]) #main-content.desktop-canvas {
+  background-image:
+    linear-gradient(rgba(0, 255, 156, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 156, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) .os-window {
+  border-color: rgba(0, 255, 156, 0.32);
+}
+
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) .os-window[data-focused="true"] {
+  border-color: #00FF9C;
+}
+
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) .os-window-title,
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) #os-topbar.taskbar,
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) .start-menu,
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) .context-menu,
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) .desktop-icon-label {
+  font-family: var(--font-mono);
+}
+
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) .desktop-icon-glyph {
+  color: #00E5FF;
+  border-color: rgba(0, 229, 255, 0.45);
+  background: rgba(3, 12, 10, 0.92);
+}
+
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) #active-provider-badge {
+  border-color: rgba(0, 229, 255, 0.5);
+  color: #00E5FF;
+}
+
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) #os-topbar.taskbar {
+  border-top-color: rgba(0, 255, 156, 0.5);
+}
+
+html[data-workspace-mode="hacker"]:not([data-theme="high-contrast"]) .mode-switcher-btn {
+  border-color: #00FF9C;
+  color: #00FF9C;
+}

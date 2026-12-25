@@ -228,6 +228,23 @@ def _paint_games(p, s):
     p.drawEllipse(QPointF(s * 0.58, s * 0.54), s * 0.045, s * 0.045)
 
 
+def _paint_jarvis_ai(p, s):
+    _tile(p, s, "#06B6D4", "#2563EB")
+    p.setPen(_white_pen(s, 0.07))
+    p.setBrush(Qt.BrushStyle.NoBrush)
+    p.drawEllipse(QPointF(s * 0.50, s * 0.50), s * 0.22, s * 0.22)
+    p.setBrush(QColor("white"))
+    p.drawEllipse(QPointF(s * 0.50, s * 0.50), s * 0.07, s * 0.07)
+
+
+def _paint_tor(p, s):
+    _tile(p, s, "#A855F7", "#6D28D9")
+    p.setPen(_white_pen(s, 0.07))
+    p.setBrush(Qt.BrushStyle.NoBrush)
+    for r in (0.28, 0.18, 0.08):
+        p.drawEllipse(QPointF(s * 0.50, s * 0.50), s * r, s * r)
+
+
 _PAINTERS = {
     "quick": _paint_quick,
     "notepad": _paint_notepad,
@@ -239,6 +256,8 @@ _PAINTERS = {
     "agent_talk": _paint_agent_talk,
     "portable_agent": _paint_portable_agent,
     "brave": _paint_brave,
+    "tor": _paint_tor,
+    "jarvis_ai": _paint_jarvis_ai,
     "terminal": _paint_terminal,
     "netsec": _paint_netsec,
     "settings": _paint_settings,

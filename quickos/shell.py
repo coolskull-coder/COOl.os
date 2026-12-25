@@ -60,7 +60,20 @@ class QuickShell(QWidget):
             exit_key.setContext(Qt.ShortcutContext.ApplicationShortcut)
             exit_key.activated.connect(lambda: self.return_to_windows(instant=True))
 
+        split_key = QShortcut(QKeySequence("Ctrl+Shift+4"), self)
+        split_key.setContext(Qt.ShortcutContext.ApplicationShortcut)
+        split_key.activated.connect(self.tile_four_split)
+
         QApplication.instance().installEventFilter(self)
+
+    def tile_four_split(self):
+        """Open/ensure 4 core apps and tile them in a 2x2 split grid."""
+        targets = []
+        for app_id in ("terminal", "files", "brave", "jarvis_ai"):
+            win = self.open_app(app_id)
+            if win is not None:
+                targets.append(win)
+        self.wm.tile_four_split(targets)
 
     # ---- apps ----------------------------------------------------------------
     def open_app(self, app_id, state=None):

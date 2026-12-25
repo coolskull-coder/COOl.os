@@ -399,3 +399,25 @@ class WindowManager(QObject):
                 w.setGeometry(self.desktop.work_area())
             else:
                 w.move_clamped(w.pos())
+
+    def tile_four_split(self, target_windows=None):
+        """Tile up to 4 windows cleanly into a 2x2 grid inside the work area."""
+        area = self.desktop.work_area()
+        wins = [w for w in (target_windows or self.windows) if w in self.windows][-4:]
+        if not wins:
+            return
+        half_w = area.width() // 2
+        half_h = area.height() // 2
+        quads = [
+            QRect(area.x(), area.y(), half_w, half_h),
+            QRect(area.x() + half_w, area.y(), area.width() - half_w, half_h),
+            QRect(area.x(), area.y() + half_h, half_w, area.height() - half_h),
+            QRect(area.x() + half_w, area.y() + half_h, area.width() - half_w, area.height() - half_h),
+        ]
+        for win, rect in zip(wins, quads):
+            win.maximized = False
+            win.show()
+            win.setGeometry(rect)
+            win.raise_()
+        self.desktop.taskbar.raise_()
+        self._sync_buttons()

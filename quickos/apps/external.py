@@ -482,3 +482,21 @@ class BraveApp(ExternalApp):
         if self.canvas.embedded_hwnd:
             self.stop_app()
         self.launch()
+
+
+class TorApp(ExternalApp):
+    APP_ID = "tor"
+    TITLE = "Tor Browser"
+    ICON = "tor"
+    SIZE = (1120, 700)
+    DESCRIPTION = "Anonymous Tor Browser embedded inside Quick OS (install Tor Browser on Desktop/Program Files)."
+    TITLE_HINTS = ("tor browser", "tor", "mozilla")
+    CANDIDATES = (
+        r"%USERPROFILE%\Desktop\Tor Browser\Browser\firefox.exe",
+        r"%LOCALAPPDATA%\Tor Browser\Browser\firefox.exe",
+        r"C:\Program Files\Tor Browser\Browser\firefox.exe",
+        "torbrowser-launcher",
+    )
+
+    def _build_command(self) -> list[str]:
+        return [str(self.exe_path)]

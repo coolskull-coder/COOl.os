@@ -217,6 +217,31 @@ def run_gui():
     check(games_win.content.tabs.count() == 11, "Quick Games Arcade loads all 10 games + Free PC Games hub")
     shell.wm.close(games_win)
 
+    tor_win = shell.open_app("tor")
+    check(tor_win is not None and tor_win.content.APP_ID == "tor", "Tor Browser app opens")
+    shell.wm.close(tor_win)
+
+    jarvis_win = shell.open_app("jarvis_ai")
+    check(jarvis_win.content.agents_list.count() == 5, "Jarvis AI Hub loads 5 pre-installed coding agents")
+    pay_res = jarvis_win.content.evaluate_access("https://shop.local/checkout/upi")
+    check(pay_res["status"] == "denied_by_policy" and pay_res["category"] == "payment",
+          "Jarvis Privacy Vault blocks payment/UPI from AI")
+    pers_res = jarvis_win.content.evaluate_access("PersonalVault/aadhaar.pdf")
+    check(pers_res["status"] == "denied_by_policy" and pers_res["category"] == "personal",
+          "Jarvis Privacy Vault blocks PersonalVault from AI")
+    from quickos.apps.jarvis_ai import redact_sensitive_text
+    redacted = redact_sensitive_text("Pay alice@okaxis PAN ABCDE1234F password=secretpass")
+    check("[REDACTED_UPI_ID]" in redacted and "[REDACTED_PAN]" in redacted and "secretpass" not in redacted,
+          "Jarvis AI redacts UPI, PAN, and passwords")
+    shell.wm.close(jarvis_win)
+
+    # 4-Split (2x2) window tiler
+    shell.tile_four_split()
+    tiled_ids = [w.content.APP_ID for w in shell.wm.windows[-4:]]
+    check(tiled_ids == ["terminal", "files", "brave", "jarvis_ai"], f"4-Split tiler opens 4 windows ({tiled_ids})")
+    for w in list(shell.wm.windows[3:]):
+        shell.wm.close(w)
+
     # session is remembered
     shell.save_state()
     shell.close()

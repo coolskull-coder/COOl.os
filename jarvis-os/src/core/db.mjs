@@ -122,6 +122,7 @@ function seedDatabase(db, modelsDir, workspaceDir) {
     ['gemini', 'Google Gemini', 'gemini', 'paid', 'GLOBAL', 'https://generativelanguage.googleapis.com/v1beta/openai', 'gemini-2.5-flash', 0.0003, 35, 0],
     ['openai-compat', 'OpenAI Compatible', 'openai-compat', 'paid', 'GLOBAL', 'https://api.openai.com/v1', 'gpt-4o-mini', 0.0006, 40, 0],
     ['local-ollama', 'Local Ollama Daemon', 'ollama', 'local', 'LOCAL', 'http://127.0.0.1:11434', 'qwen2.5-coder:7b', 0, 80, 0],
+    ['omniroute-ultron', 'OpenUltron OmniRoute (jarvis-free)', 'openai-compat', 'free', 'LOCAL', 'http://127.0.0.1:20128/v1', 'jarvis-free', 0, 85, 0],
     ['local-jarvis-core', 'Jarvis Local Core', 'local-builtin', 'local', 'LOCAL', 'http://127.0.0.1/local-jarvis-core', 'jarvis-local-core-v1', 0, 100, 1]
   ];
 

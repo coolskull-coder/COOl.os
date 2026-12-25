@@ -17,7 +17,8 @@ export function createTaskbar({
   a11y,
   onToggleStartMenu,
   onToggleTimeline,
-  onOpenView
+  onOpenView,
+  onOpenShortcuts
 } = {}) {
   const taskbarWindowsEl = document.getElementById('taskbar-windows');
   const startBtn = document.getElementById('btn-start-menu');
@@ -28,10 +29,12 @@ export function createTaskbar({
   const quickSettingsBtn = document.getElementById('btn-quick-settings');
   const quickSettingsFlyoutEl = document.getElementById('quick-settings-flyout');
   const clockEl = document.getElementById('taskbar-clock');
+  const workspaceSwitcherEl = document.getElementById('taskbar-workspace-switcher');
 
   // Quick Settings controls
   const qsModeToggleBtn = document.getElementById('qs-mode-toggle');
   const qsSnap4SplitBtn = document.getElementById('qs-snap-4split-btn');
+  const qsOpenShortcutsBtn = document.getElementById('qs-open-shortcuts-btn');
   const qsAirgapToggle = document.getElementById('qs-airgap-toggle');
   const qsThemeSelect = document.getElementById('qs-theme-select');
   const qsFontScaleSelect = document.getElementById('qs-font-scale-select');
@@ -54,7 +57,7 @@ export function createTaskbar({
   function renderWindows() {
     if (!taskbarWindowsEl) return;
     const openWindows = typeof windowManager?.getOpenWindows === 'function'
-      ? windowManager.getOpenWindows()
+      ? windowManager.getOpenWindows({ activeWorkspaceOnly: true })
       : [];
 
     const focusedId = windowManager?.getFocusedWindowId?.();
@@ -85,6 +88,16 @@ export function createTaskbar({
       });
 
       taskbarWindowsEl.appendChild(btn);
+    }
+  }
+
+  function syncWorkspaceUi(wsIndex) {
+    if (!workspaceSwitcherEl) return;
+    const current = Number(wsIndex || windowManager?.getActiveWorkspace?.() || 1);
+    const btns = workspaceSwitcherEl.querySelectorAll('button[data-workspace]');
+    for (const btn of btns) {
+      const idx = Number(btn.dataset.workspace);
+      btn.setAttribute('aria-pressed', idx === current ? 'true' : 'false');
     }
   }
 
@@ -260,6 +273,21 @@ export function createTaskbar({
         closeQuickSettings();
       });
 
+      qsOpenShortcutsBtn?.addEventListener('click', () => {
+        closeQuickSettings();
+        onOpenShortcuts?.();
+      });
+
+      workspaceSwitcherEl?.addEventListener('click', (event) => {
+        const btn = event.target instanceof Element ? event.target.closest('button[data-workspace]') : null;
+        if (!btn) return;
+        const ws = Number(btn.dataset.workspace);
+        if (ws >= 1 && ws <= 4) {
+          windowManager?.switchWorkspace?.(ws);
+          syncWorkspaceUi(ws);
+        }
+      });
+
       qsAirgapToggle?.addEventListener('change', async () => {
         const checked = Boolean(qsAirgapToggle.checked);
         try {
@@ -309,9 +337,18 @@ export function createTaskbar({
 
       window.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && isQuickSettingsOpen()) {
+          const higher = document.querySelector(
+            '#command-palette-modal:not([hidden]), #a11y-modal:not([hidden]), #shortcuts-modal:not([hidden]), #quick-look-modal:not([hidden]), #desktop-context-menu:not([hidden]), #snap-layout-flyout:not([hidden]), #notification-center-flyout:not([hidden])'
+          );
+          if (higher) return;
           event.preventDefault();
           closeQuickSettings({ restoreFocus: true });
         }
+      });
+
+      window.addEventListener('jarvis:workspace-changed', (event) => {
+        syncWorkspaceUi(event?.detail?.workspaceIndex);
+        renderWindows();
       });
 
       window.addEventListener('jarvis:workspace-mode-changed', (event) => {
@@ -332,6 +369,7 @@ export function createTaskbar({
     }
 
     renderWindows();
+    syncWorkspaceUi();
     syncModeUi();
     syncA11yUi();
     syncPrivacyUi();
@@ -346,6 +384,7 @@ export function createTaskbar({
   return {
     init,
     renderWindows,
+    syncWorkspaceUi,
     syncModeUi,
     syncA11yUi,
     syncPrivacyUi,

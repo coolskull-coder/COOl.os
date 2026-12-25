@@ -14,6 +14,9 @@ export function initShortcuts({
   desktop = null,
   taskbar = null,
   startMenu = null,
+  notificationCenter = null,
+  shortcutsModal = null,
+  quickLookModal = null,
   isExecutionDrawerOpen = null,
   closeExecutionDrawer = null
 }) {
@@ -50,15 +53,24 @@ export function initShortcuts({
   function closeTransientFlyouts() {
     desktop?.closeContextMenu?.();
     windowManager?.closeSnapFlyout?.();
+    notificationCenter?.close?.();
     taskbar?.closeQuickSettings?.();
     startMenu?.close?.();
+  }
+
+  function resolveDigit1to4(event) {
+    if (/^[1-4]$/.test(event.key)) return Number(event.key);
+    const shiftDigits = { '!': 1, '@': 2, '#': 3, '$': 4 };
+    if (shiftDigits[event.key]) return shiftDigits[event.key];
+    const m = /^Digit([1-4])$/.exec(event.code || '');
+    return m ? Number(m[1]) : 0;
   }
 
   window.addEventListener('keydown', (event) => {
     const key = event.key;
     const lower = typeof key === 'string' ? key.toLowerCase() : '';
 
-    // Escape closes active desktop overlay in deterministic priority order
+    // Escape closes active desktop overlay in deterministic 10-step priority order
     if (key === 'Escape') {
       if (commandPalette?.isOpen?.()) {
         event.preventDefault();
@@ -72,6 +84,18 @@ export function initShortcuts({
         a11y.closeModal();
         return;
       }
+      if (shortcutsModal?.isOpen?.()) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        shortcutsModal.closeModal();
+        return;
+      }
+      if (quickLookModal?.isOpen?.()) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        quickLookModal.close();
+        return;
+      }
       if (desktop?.isContextMenuOpen?.()) {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -82,6 +106,12 @@ export function initShortcuts({
         event.preventDefault();
         event.stopImmediatePropagation();
         windowManager.closeSnapFlyout();
+        return;
+      }
+      if (notificationCenter?.isOpen?.()) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        notificationCenter.close({ restoreFocus: true });
         return;
       }
       if (taskbar?.isQuickSettingsOpen?.()) {
@@ -100,6 +130,77 @@ export function initShortcuts({
         event.preventDefault();
         event.stopImmediatePropagation();
         closeExecutionDrawer?.({ restoreFocus: true });
+        return;
+      }
+    }
+
+    // Ctrl+/ -> Toggle Keyboard Shortcut Cheat Sheet Modal
+    if (event.ctrlKey && !event.altKey && !event.shiftKey && (key === '/' || event.code === 'Slash')) {
+      event.preventDefault();
+      closeTransientFlyouts();
+      if (commandPalette?.isOpen?.()) commandPalette.closeModal();
+      if (a11y?.isOpen?.()) a11y.closeModal();
+      shortcutsModal?.toggleModal?.();
+      return;
+    }
+
+    // Alt+V -> Open Clipboard History
+    if (event.altKey && !event.ctrlKey && !event.shiftKey && lower === 'v') {
+      event.preventDefault();
+      closeTransientFlyouts();
+      switchTab('clipboard');
+      return;
+    }
+
+    // Ctrl+Alt+Shift+1..4 -> Move focused window to Virtual Desktop 1..4
+    if (event.ctrlKey && event.altKey && event.shiftKey) {
+      const ws = resolveDigit1to4(event);
+      if (ws >= 1 && ws <= 4) {
+        event.preventDefault();
+        const focusedId = windowManager?.getFocusedWindowId?.();
+        if (focusedId) {
+          windowManager?.moveWindowToWorkspace?.(focusedId, ws);
+        }
+        return;
+      }
+    }
+
+    // Ctrl+Alt+1..4 -> Switch Virtual Desktop 1..4
+    if (event.ctrlKey && event.altKey && !event.shiftKey) {
+      const ws = resolveDigit1to4(event);
+      if (ws >= 1 && ws <= 4) {
+        event.preventDefault();
+        windowManager?.switchWorkspace?.(ws);
+        return;
+      }
+    }
+
+    // Ctrl+Alt+ArrowLeft/Right/Up/Down -> Snap focused window
+    if (event.ctrlKey && event.altKey && !event.shiftKey) {
+      const zoneMap = {
+        ArrowLeft: 'left',
+        ArrowRight: 'right',
+        ArrowUp: 'maximized',
+        ArrowDown: 'none'
+      };
+      const zone = zoneMap[key];
+      if (zone) {
+        event.preventDefault();
+        const focusedId = windowManager?.getFocusedWindowId?.();
+        if (focusedId) {
+          windowManager?.snapWindow?.(focusedId, zone);
+        }
+        return;
+      }
+    }
+
+    // Space on focused Explorer/Dev file item -> Quick Look modal
+    if (key === ' ' && !event.ctrlKey && !event.altKey && !event.metaKey) {
+      const active = document.activeElement;
+      const qlPath = active instanceof HTMLElement ? active.dataset.quickLookPath : '';
+      if (qlPath && !['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName)) {
+        event.preventDefault();
+        quickLookModal?.previewPath?.(qlPath);
         return;
       }
     }
@@ -180,5 +281,5 @@ export function initShortcuts({
       event.preventDefault();
       cycleTab(-1);
     }
-  });
+  }, true);
 }

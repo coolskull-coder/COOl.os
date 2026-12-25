@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/styles/tokens.css">
   <link rel="stylesheet" href="/styles/app.css">
   <link rel="stylesheet" href="/styles/desktop.css">
+  <link rel="stylesheet" href="/styles/daily-apps.css">
   <link rel="stylesheet" href="/styles/modes/win11-mode.css">
   <link rel="stylesheet" href="/styles/modes/hacker-mode.css">
 </head>
@@ -145,6 +146,7 @@
                 </div>
                 <div class="panel-toolbar">
                   <button type="button" id="dev-refresh-btn" class="btn btn-sm">Refresh</button>
+                  <button type="button" id="dev-quick-look-btn" class="btn btn-sm">Quick Look</button>
                   <button type="button" id="dev-save-btn" class="btn btn-sm">Save File (Ctrl+S)</button>
                   <button type="button" id="dev-diag-btn" class="btn btn-sm">Diagnostics</button>
                   <button type="button" id="dev-test-btn" class="btn btn-sm">Run Tests</button>
@@ -171,7 +173,10 @@
                   <div class="card stack-sm">
                     <div class="card-header">
                       <h2 id="dev-active-filename" class="card-title mono">No file selected</h2>
-                      <button type="button" id="dev-delete-btn" class="btn btn-danger btn-sm">Delete</button>
+                      <div class="row-wrap">
+                        <button type="button" id="dev-trash-btn" class="btn btn-sm">Move to Trash</button>
+                        <button type="button" id="dev-delete-btn" class="btn btn-danger btn-sm">Delete</button>
+                      </div>
                     </div>
                     <label class="field">
                       <span class="field-label">Source Editor</span>
@@ -1048,7 +1053,7 @@
         </div>
 
         <!-- Window: File Explorer -->
-        <div class="os-window" id="win-explorer" data-win-id="explorer" role="dialog" aria-label="File Explorer" hidden>
+        <div class="os-window" id="window-explorer" data-window-id="explorer" data-win-id="explorer" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="dialog" aria-label="File Explorer" hidden>
           <div class="os-window-titlebar" data-win-drag="explorer">
             <span class="os-window-title">File Explorer</span>
             <div class="os-window-controls">
@@ -1060,8 +1065,14 @@
           <div class="os-window-body">
             <section id="panel-explorer" class="workspace-panel stack" aria-label="File Explorer" hidden>
               <div class="workspace-header">
-                <div><h1 class="workspace-title">File Explorer</h1><p class="small-note">Browse workspace files and inspect PersonalVault isolation.</p></div>
-                <button type="button" id="explorer-refresh-btn" class="btn btn-sm">Refresh</button>
+                <div><h1 class="workspace-title">File Explorer</h1><p class="small-note">Browse workspace files, Quick Look preview, Trash, and ZIP archives.</p></div>
+                <div class="panel-toolbar">
+                  <button type="button" id="explorer-quick-look-btn" class="btn btn-sm">Quick Look (Space)</button>
+                  <button type="button" id="explorer-zip-btn" class="btn btn-sm">Compress .zip</button>
+                  <button type="button" id="explorer-unzip-btn" class="btn btn-sm" hidden>Extract .zip</button>
+                  <button type="button" id="explorer-trash-btn" class="btn btn-sm">Move to Trash</button>
+                  <button type="button" id="explorer-refresh-btn" class="btn btn-sm">Refresh</button>
+                </div>
               </div>
               <form id="explorer-new-form" class="row-wrap">
                 <input id="explorer-new-name" type="text" class="input" placeholder="New file name (e.g. notes.txt)">
@@ -1077,7 +1088,7 @@
         </div>
 
         <!-- Window: Terminal -->
-        <div class="os-window" id="win-terminal" data-win-id="terminal" role="dialog" aria-label="Terminal" hidden>
+        <div class="os-window" id="window-terminal" data-window-id="terminal" data-win-id="terminal" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="dialog" aria-label="Terminal" hidden>
           <div class="os-window-titlebar" data-win-drag="terminal">
             <span class="os-window-title">Terminal</span>
             <div class="os-window-controls">
@@ -1109,7 +1120,7 @@
         </div>
 
         <!-- Window: Notepad -->
-        <div class="os-window" id="win-notepad" data-win-id="notepad" role="dialog" aria-label="Notepad" hidden>
+        <div class="os-window" id="window-notepad" data-window-id="notepad" data-win-id="notepad" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="dialog" aria-label="Notepad" hidden>
           <div class="os-window-titlebar" data-win-drag="notepad">
             <span class="os-window-title">Notepad</span>
             <div class="os-window-controls">
@@ -1132,7 +1143,7 @@
         </div>
 
         <!-- Window: Calculator -->
-        <div class="os-window" id="win-calculator" data-win-id="calculator" role="dialog" aria-label="Calculator" hidden>
+        <div class="os-window" id="window-calculator" data-window-id="calculator" data-win-id="calculator" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="dialog" aria-label="Calculator" hidden>
           <div class="os-window-titlebar" data-win-drag="calculator">
             <span class="os-window-title">Calculator</span>
             <div class="os-window-controls">
@@ -1158,7 +1169,7 @@
         </div>
 
         <!-- Window: Brave Browser -->
-        <div class="os-window" id="win-brave" data-win-id="brave" role="dialog" aria-label="Brave Browser" hidden>
+        <div class="os-window" id="window-brave" data-window-id="brave" data-win-id="brave" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="dialog" aria-label="Brave Browser" hidden>
           <div class="os-window-titlebar" data-win-drag="brave">
             <span class="os-window-title">Brave Browser — Shields Up</span>
             <div class="os-window-controls">
@@ -1186,7 +1197,7 @@
         </div>
 
         <!-- Window: Tor Browser -->
-        <div class="os-window" id="win-tor" data-win-id="tor" role="dialog" aria-label="Tor Browser" hidden>
+        <div class="os-window" id="window-tor" data-window-id="tor" data-win-id="tor" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="dialog" aria-label="Tor Browser" hidden>
           <div class="os-window-titlebar" data-win-drag="tor">
             <span class="os-window-title">Tor Browser — Onion Routing</span>
             <div class="os-window-controls">
@@ -1213,6 +1224,186 @@
           <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
         </div>
 
+        <!-- 16. Clock, Alarms & Timers -->
+        <div id="window-clock" class="os-window" data-window-id="clock" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Clock" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group"><span class="os-window-badge" aria-hidden="true"></span><span class="os-window-title">Clock</span></div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body"><section id="panel-clock" class="workspace-panel" aria-label="Clock" hidden></section></div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 17. Calendar & Tasks -->
+        <div id="window-calendar" class="os-window" data-window-id="calendar" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Calendar" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group"><span class="os-window-badge" aria-hidden="true"></span><span class="os-window-title">Calendar</span></div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body"><section id="panel-calendar" class="workspace-panel" aria-label="Calendar" hidden></section></div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 18. Clipboard History -->
+        <div id="window-clipboard" class="os-window" data-window-id="clipboard" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Clipboard History" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group"><span class="os-window-badge" aria-hidden="true"></span><span class="os-window-title">Clipboard History</span></div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body"><section id="panel-clipboard" class="workspace-panel" aria-label="Clipboard History" hidden></section></div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 19. Screen Capture & Annotation -->
+        <div id="window-capture" class="os-window" data-window-id="capture" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Capture" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group"><span class="os-window-badge" aria-hidden="true"></span><span class="os-window-title">Capture</span></div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body"><section id="panel-capture" class="workspace-panel" aria-label="Capture" hidden></section></div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 20. Trash / Recycle Bin -->
+        <div id="window-trash" class="os-window" data-window-id="trash" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Trash" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group"><span class="os-window-badge" aria-hidden="true"></span><span class="os-window-title">Trash</span></div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body"><section id="panel-trash" class="workspace-panel" aria-label="Trash" hidden></section></div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 21. Archive & Zip Manager -->
+        <div id="window-archive" class="os-window" data-window-id="archive" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Archive" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group"><span class="os-window-badge" aria-hidden="true"></span><span class="os-window-title">Archive</span></div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body"><section id="panel-archive" class="workspace-panel" aria-label="Archive" hidden></section></div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 22. Task Manager -->
+        <div id="window-taskmanager" class="os-window" data-window-id="taskmanager" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Task Manager" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group"><span class="os-window-badge" aria-hidden="true"></span><span class="os-window-title">Task Manager</span></div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body"><section id="panel-taskmanager" class="workspace-panel" aria-label="Task Manager" hidden></section></div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 23. Morning Brief & Weather -->
+        <div id="window-brief" class="os-window" data-window-id="brief" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Morning Brief" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group"><span class="os-window-badge" aria-hidden="true"></span><span class="os-window-title">Morning Brief</span></div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body"><section id="panel-brief" class="workspace-panel" aria-label="Morning Brief" hidden></section></div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 24. Backup & Snapshots -->
+        <div id="window-backup" class="os-window" data-window-id="backup" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Backups" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group"><span class="os-window-badge" aria-hidden="true"></span><span class="os-window-title">Backups</span></div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body"><section id="panel-backup" class="workspace-panel" aria-label="Backups" hidden></section></div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 25. Semantic Recall -->
+        <div id="window-recall" class="os-window" data-window-id="recall" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Semantic Recall" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group"><span class="os-window-badge" aria-hidden="true"></span><span class="os-window-title">Semantic Recall</span></div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body"><section id="panel-recall" class="workspace-panel" aria-label="Semantic Recall" hidden></section></div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 26. Encrypted Personal Vault -->
+        <div id="window-secrets-vault" class="os-window" data-window-id="secrets-vault" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Personal Vault" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group"><span class="os-window-badge" aria-hidden="true"></span><span class="os-window-title">Personal Vault</span></div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body"><section id="panel-secrets-vault" class="workspace-panel" aria-label="Personal Vault" hidden></section></div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
+        <!-- 27. Offline-First Local State Sync -->
+        <div id="window-sync" class="os-window" data-window-id="sync" data-focused="false" data-minimized="false" data-maximized="false" data-snap="none" role="region" aria-label="Local Sync" hidden>
+          <div class="os-window-titlebar">
+            <div class="os-window-title-group"><span class="os-window-badge" aria-hidden="true"></span><span class="os-window-title">Local Sync</span></div>
+            <div class="os-window-controls">
+              <button type="button" class="os-win-btn" data-win-action="snap" aria-label="Snap layout" title="Snap layouts"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3" y1="8.5" x2="13" y2="8.5"></line></svg></button>
+              <button type="button" class="os-win-btn" data-win-action="maximize" aria-label="Maximize" title="Maximize / Restore"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10"></rect></svg></button>
+              <button type="button" class="os-win-btn os-win-btn-close" data-win-action="close" aria-label="Close" title="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><line x1="3.5" y1="3.5" x2="12.5" y2="12.5"></line><line x1="12.5" y1="3.5" x2="3.5" y2="12.5"></line></svg></button>
+            </div>
+          </div>
+          <div class="os-window-body"><section id="panel-sync" class="workspace-panel" aria-label="Local Sync" hidden></section></div>
+          <div class="os-resize-handle" data-resize-dir="n" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="s" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="e" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="w" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="ne" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="nw" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="se" aria-hidden="true"></div><div class="os-resize-handle" data-resize-dir="sw" aria-hidden="true"></div>
+        </div>
+
         <div id="snap-preview-overlay" class="snap-preview-overlay" hidden aria-hidden="true"></div>
 
         <div id="snap-layout-flyout" class="snap-layout-flyout" role="menu" aria-label="Snap layouts" hidden>
@@ -1226,6 +1417,15 @@
             <button type="button" role="menuitem" class="snap-zone-btn" data-snap-zone="bottom-right">Bottom-Right (2×2)</button>
             <button type="button" role="menuitem" class="snap-zone-btn snap-zone-btn-full" data-snap-zone="maximized">Maximize Full Work Area</button>
             <button type="button" role="menuitem" class="snap-zone-btn snap-zone-btn-accent" data-snap-action="4-split-all">2×2 4-Split Tile</button>
+          </div>
+          <div class="snap-ws-row">
+            <span class="small-note">Move to Workspace:</span>
+            <div class="snap-ws-btns">
+              <button type="button" role="menuitem" class="btn btn-sm" data-move-workspace="1">1</button>
+              <button type="button" role="menuitem" class="btn btn-sm" data-move-workspace="2">2</button>
+              <button type="button" role="menuitem" class="btn btn-sm" data-move-workspace="3">3</button>
+              <button type="button" role="menuitem" class="btn btn-sm" data-move-workspace="4">4</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1280,6 +1480,44 @@
             <span>4-Split Tile</span>
             <span class="pill">2×2</span>
           </button>
+          <button type="button" id="qs-wifi-toggle" class="qs-tile" role="switch" aria-checked="true">
+            <span>Wi-Fi</span>
+            <span class="pill">On</span>
+          </button>
+          <button type="button" id="qs-dnd-toggle" class="qs-tile" role="switch" aria-checked="false">
+            <span>Focus / DND</span>
+            <span class="pill">Off</span>
+          </button>
+        </div>
+
+        <div class="qs-slider-group">
+          <div class="qs-slider-row">
+            <label for="qs-volume-range" class="field-label">Vol</label>
+            <input id="qs-volume-range" class="qs-range" type="range" min="0" max="100" value="75" aria-label="Volume">
+            <button type="button" id="qs-mute-btn" class="btn btn-sm" aria-pressed="false">Mute</button>
+          </div>
+          <div class="qs-slider-row">
+            <label for="qs-brightness-range" class="field-label">Bright</label>
+            <input id="qs-brightness-range" class="qs-range" type="range" min="20" max="100" value="100" aria-label="Display Brightness">
+          </div>
+        </div>
+
+        <div class="qs-media-box">
+          <div class="row-between">
+            <span class="field-label">Local Synth Media</span>
+            <span id="qs-media-track" class="small-note mono">Jarvis Ambient — Calm Focus</span>
+          </div>
+          <div class="row-wrap">
+            <button type="button" id="qs-media-prev-btn" class="btn btn-sm" aria-label="Previous track">Prev</button>
+            <button type="button" id="qs-media-play-btn" class="btn btn-primary btn-sm" aria-pressed="false">Play</button>
+            <button type="button" id="qs-media-next-btn" class="btn btn-sm" aria-label="Next track">Next</button>
+          </div>
+        </div>
+
+        <div class="row-wrap">
+          <button type="button" id="qs-open-clipboard-btn" class="btn btn-sm">Clipboard (Alt+V)</button>
+          <button type="button" id="qs-open-sync-btn" class="btn btn-sm">Local Sync</button>
+          <button type="button" id="qs-open-shortcuts-btn" class="btn btn-sm">Shortcuts (Ctrl+/)</button>
         </div>
 
         <label class="checkbox-row">
@@ -1312,6 +1550,10 @@
           <span>Reduced Motion</span>
         </label>
       </div>
+
+      <!-- Notification Center Flyout & Toast Container -->
+      <div id="notification-center-flyout" class="notification-center-flyout" role="dialog" aria-label="Notification Center" hidden></div>
+      <div id="toast-banner-container" class="toast-banner-container" aria-live="polite"></div>
     </main>
 
     <!-- Windows 11-Style Bottom Taskbar -->
@@ -1349,6 +1591,13 @@
       <div id="taskbar-windows" class="taskbar-windows" role="toolbar" aria-label="Open windows"></div>
 
       <div id="system-tray" class="system-tray">
+        <div id="taskbar-workspace-switcher" class="taskbar-ws-switcher" role="group" aria-label="Virtual Desktops">
+          <button type="button" class="taskbar-ws-btn" data-workspace="1" aria-pressed="true" title="Workspace 1 (Ctrl+Alt+1)">1</button>
+          <button type="button" class="taskbar-ws-btn" data-workspace="2" aria-pressed="false" title="Workspace 2 (Ctrl+Alt+2)">2</button>
+          <button type="button" class="taskbar-ws-btn" data-workspace="3" aria-pressed="false" title="Workspace 3 (Ctrl+Alt+3)">3</button>
+          <button type="button" class="taskbar-ws-btn" data-workspace="4" aria-pressed="false" title="Workspace 4 (Ctrl+Alt+4)">4</button>
+        </div>
+
         <button
           type="button"
           id="btn-mode-switcher"
@@ -1386,6 +1635,22 @@
         >
           <span>A11y</span>
           <kbd class="kbd-chip">F1</kbd>
+        </button>
+
+        <button
+          type="button"
+          id="tray-notify-btn"
+          class="tray-notify-btn"
+          aria-expanded="false"
+          aria-controls="notification-center-flyout"
+          aria-label="Notifications (0 unread)"
+          title="Notification Center"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 2a4 4 0 0 0-4 4v2.7L2.8 11h10.4L12 8.7V6a4 4 0 0 0-4-4z"></path>
+            <path d="M6.5 12.5a1.5 1.5 0 0 0 3 0"></path>
+          </svg>
+          <span id="tray-notify-badge" class="tray-notify-badge" hidden>0</span>
         </button>
 
         <button
@@ -1449,21 +1714,25 @@
 
       <form id="command-palette-form" class="stack-sm">
         <label class="field">
-          <span class="field-label">Natural-Language OS Command (Nothing Manual)</span>
+          <span class="field-label">Search, Calculator/Units, Quick Actions &amp; AI Automation</span>
           <input
             id="command-input"
             type="text"
             class="input"
             aria-label="Jarvis command input"
-            placeholder="Describe any Dev, Designer, Office, Security, AI, or App task..."
+            placeholder="Search apps/files, compute math (12*8, 10 km to mi), or run AI command..."
             autocomplete="off"
           >
         </label>
         <div class="row-wrap">
           <button type="submit" id="command-run-btn" class="btn btn-primary">Execute</button>
-          <span class="small-note mono">Enter / Ctrl+Enter to execute · Esc to close</span>
+          <span class="small-note mono">Enter / Ctrl+Enter to execute · Up/Down for search results · Esc to close</span>
         </div>
       </form>
+
+      <div id="palette-eval-banner" class="palette-eval-banner" hidden></div>
+      <div id="palette-search-results" class="palette-search-results" role="listbox" aria-label="Search results" hidden></div>
+      <div id="palette-quick-actions-slot"></div>
 
       <div class="stack-sm">
         <span class="field-label">Quick Presets</span>
@@ -1545,10 +1814,56 @@
             <tr><td class="mono">Ctrl+Enter</td><td>Execute Primary Action / Command</td></tr>
             <tr><td class="mono">F1 / Alt+A</td><td>Toggle Accessibility &amp; Shortcuts Modal</td></tr>
             <tr><td class="mono">Alt+H</td><td>Toggle High-Contrast Theme</td></tr>
+            <tr><td class="mono">Ctrl+/</td><td>Open Keyboard Shortcut Cheat Sheet</td></tr>
+            <tr><td class="mono">Alt+V</td><td>Open Clipboard History</td></tr>
+            <tr><td class="mono">Ctrl+Alt+ArrowLeft/Right/Up/Down</td><td>Snap / Maximize / Restore Active Window</td></tr>
+            <tr><td class="mono">Ctrl+Alt+1..4 / Ctrl+Alt+Shift+1..4</td><td>Switch / Move Window to Virtual Desktop 1–4</td></tr>
+            <tr><td class="mono">Space (in Explorer / Dev files)</td><td>Quick Look File Preview</td></tr>
             <tr><td class="mono">Escape</td><td>Close Active Flyout / Dialog &amp; Restore Focus</td></tr>
           </tbody>
         </table>
       </div>
+    </div>
+  </div>
+
+  <!-- Quick Look Preview Modal -->
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="quick-look-title"
+    id="quick-look-modal"
+    class="modal-backdrop"
+    hidden
+  ></div>
+
+  <!-- Keyboard Shortcut Cheat Sheet Modal -->
+  <div
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shortcuts-modal-title"
+    id="shortcuts-modal"
+    class="modal-backdrop"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="shortcuts-modal-title" class="modal-title">Keyboard Shortcut Cheat Sheet</h2>
+        <button type="button" id="shortcuts-close-btn" class="btn btn-sm" aria-label="Close shortcuts modal">Esc</button>
+      </div>
+      <label class="field">
+        <span class="field-label">Filter Shortcuts</span>
+        <input id="shortcuts-search-input" type="search" class="input" placeholder="Search shortcuts (e.g. snap, clipboard, workspace, quick look)..." autocomplete="off">
+      </label>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th scope="col">Shortcut</th>
+            <th scope="col">Category</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody id="shortcuts-table-body"></tbody>
+      </table>
     </div>
   </div>
 

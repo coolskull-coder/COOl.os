@@ -29,6 +29,7 @@ export function createWindowManager({
   let zCounter = 100;
   let focusedWindowId = null;
   let activeFlyoutWinId = null;
+  let activeWorkspace = 1;
   let initialized = false;
 
   function resolveTaskbarEl() {
@@ -102,7 +103,7 @@ export function createWindowManager({
 
     let openCount = 0;
     for (const candidate of windows.values()) {
-      if (candidate.isOpen && candidate.id !== win.id) openCount += 1;
+      if (candidate.isOpen && candidate.workspaceIndex === activeWorkspace && candidate.id !== win.id) openCount += 1;
     }
     const step = (openCount % 6) * 28;
 
@@ -151,22 +152,27 @@ export function createWindowManager({
         win.panelEl.setAttribute('aria-hidden', 'true');
       }
     }
-    win.el.dataset.focused = win.isOpen && !win.isMinimized && focusedWindowId === win.id ? 'true' : 'false';
+    const hiddenByWs = Boolean(win.isOpen && (win.workspaceIndex || 1) !== activeWorkspace);
+    win.el.dataset.focused = win.isOpen && !win.isMinimized && !hiddenByWs && focusedWindowId === win.id ? 'true' : 'false';
     win.el.dataset.minimized = win.isMinimized ? 'true' : 'false';
     win.el.dataset.maximized = win.isMaximized ? 'true' : 'false';
     win.el.dataset.snap = win.snapZone || 'none';
+    win.el.dataset.workspace = String(win.workspaceIndex || 1);
+    win.el.dataset.workspaceHidden = hiddenByWs ? 'true' : 'false';
   }
 
   function getPublicState(win) {
     if (!win) return null;
+    const hiddenByWs = Boolean(win.isOpen && (win.workspaceIndex || 1) !== activeWorkspace);
     return {
       id: win.id,
       title: win.title,
       isOpen: win.isOpen,
       isMinimized: win.isMinimized,
       isMaximized: win.isMaximized,
-      isFocused: Boolean(win.isOpen && !win.isMinimized && focusedWindowId === win.id),
+      isFocused: Boolean(win.isOpen && !win.isMinimized && !hiddenByWs && focusedWindowId === win.id),
       snapZone: win.snapZone,
+      workspaceIndex: win.workspaceIndex || 1,
       rect: win.rect ? { ...win.rect } : null,
       restoreRect: win.restoreRect ? { ...win.restoreRect } : null,
       zIndex: win.zIndex
@@ -290,6 +296,7 @@ export function createWindowManager({
     for (const candidate of windows.values()) {
       if (candidate.id === excludeId) continue;
       if (!candidate.isOpen || candidate.isMinimized) continue;
+      if ((candidate.workspaceIndex || 1) !== activeWorkspace) continue;
       if (!topWin || candidate.zIndex > topWin.zIndex) {
         topWin = candidate;
       }
@@ -306,6 +313,10 @@ export function createWindowManager({
   function focusWindow(id) {
     const win = windows.get(id);
     if (!win || !win.isOpen || win.isMinimized) return false;
+
+    if ((win.workspaceIndex || 1) !== activeWorkspace) {
+      switchWorkspace(win.workspaceIndex || 1);
+    }
 
     if (focusedWindowId === id && win.el?.dataset.focused === 'true') {
       return true;
@@ -336,6 +347,12 @@ export function createWindowManager({
 
     const wasClosed = !win.isOpen;
     const wasMinimized = win.isMinimized;
+
+    if (wasClosed) {
+      win.workspaceIndex = activeWorkspace;
+    } else if ((win.workspaceIndex || 1) !== activeWorkspace) {
+      switchWorkspace(win.workspaceIndex || 1);
+    }
 
     win.isOpen = true;
     win.isMinimized = false;
@@ -504,12 +521,12 @@ export function createWindowManager({
       for (const id of explicitIds) addCandidate(id);
     } else {
       const openVisible = Array.from(windows.values())
-        .filter((w) => w.isOpen && !w.isMinimized)
+        .filter((w) => w.isOpen && !w.isMinimized && (w.workspaceIndex || 1) === activeWorkspace)
         .sort((a, b) => b.zIndex - a.zIndex);
       for (const w of openVisible) addCandidate(w.id);
 
       const openMinimized = Array.from(windows.values())
-        .filter((w) => w.isOpen && w.isMinimized)
+        .filter((w) => w.isOpen && w.isMinimized && (w.workspaceIndex || 1) === activeWorkspace)
         .sort((a, b) => b.zIndex - a.zIndex);
       for (const w of openMinimized) addCandidate(w.id);
     }
@@ -534,6 +551,7 @@ export function createWindowManager({
       } else if (!win.restoreRect) {
         win.restoreRect = computeInitialRect(win, workArea);
       }
+      win.workspaceIndex = activeWorkspace;
       win.isOpen = true;
       win.isMinimized = false;
       win.isMaximized = false;
@@ -873,6 +891,7 @@ export function createWindowManager({
       isMinimized: false,
       isMaximized: false,
       snapZone: 'none',
+      workspaceIndex: 1,
       rect: null,
       restoreRect: null,
       zIndex: allocateZIndex(),
@@ -936,6 +955,17 @@ export function createWindowManager({
       if (splitBtn) {
         closeSnapFlyout();
         tileFourSplit();
+        return;
+      }
+
+      const moveWsBtn = event.target instanceof Element ? event.target.closest('button[data-move-workspace]') : null;
+      if (moveWsBtn) {
+        const ws = Number(moveWsBtn.dataset.moveWorkspace);
+        const targetId = activeFlyoutWinId || focusedWindowId;
+        closeSnapFlyout();
+        if (targetId && ws >= 1 && ws <= 4) {
+          moveWindowToWorkspace(targetId, ws);
+        }
       }
     });
 
@@ -953,7 +983,7 @@ export function createWindowManager({
       document.addEventListener('keydown', (event) => {
         if (event.key !== 'Escape' || !isSnapFlyoutOpen()) return;
         const higherOverlay = document.querySelector(
-          '#command-palette-modal:not([hidden]), #a11y-modal:not([hidden]), #desktop-context-menu:not([hidden])'
+          '#command-palette-modal:not([hidden]), #a11y-modal:not([hidden]), #shortcuts-modal:not([hidden]), #quick-look-modal:not([hidden]), #desktop-context-menu:not([hidden])'
         );
         if (higherOverlay) return;
         event.preventDefault();
@@ -971,10 +1001,10 @@ export function createWindowManager({
     return getPublicState(windows.get(id));
   }
 
-  function getOpenWindows() {
+  function getOpenWindows({ activeWorkspaceOnly = false } = {}) {
     const result = [];
     for (const win of windows.values()) {
-      if (win.isOpen) {
+      if (win.isOpen && (!activeWorkspaceOnly || (win.workspaceIndex || 1) === activeWorkspace)) {
         result.push(getPublicState(win));
       }
     }
@@ -983,6 +1013,51 @@ export function createWindowManager({
 
   function getFocusedWindowId() {
     return focusedWindowId;
+  }
+
+  function getActiveWorkspace() {
+    return activeWorkspace;
+  }
+
+  function switchWorkspace(index) {
+    const nextWs = Math.max(1, Math.min(4, Math.round(Number(index) || 1)));
+    if (nextWs === activeWorkspace) return activeWorkspace;
+
+    closeSnapFlyout();
+    activeWorkspace = nextWs;
+
+    for (const win of windows.values()) {
+      syncWindowAttributes(win);
+    }
+
+    const curFocused = focusedWindowId ? windows.get(focusedWindowId) : null;
+    if (!curFocused || !curFocused.isOpen || curFocused.isMinimized || (curFocused.workspaceIndex || 1) !== activeWorkspace) {
+      focusFallback(null);
+    } else {
+      emitChange();
+    }
+
+    if (typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('jarvis:workspace-changed', { detail: { workspaceIndex: activeWorkspace } }));
+    }
+    a11y?.announce?.(`Switched to Workspace ${activeWorkspace}.`, 'polite');
+    return activeWorkspace;
+  }
+
+  function moveWindowToWorkspace(id, index) {
+    const win = windows.get(id);
+    if (!win) return null;
+    const nextWs = Math.max(1, Math.min(4, Math.round(Number(index) || 1)));
+    win.workspaceIndex = nextWs;
+    syncWindowAttributes(win);
+
+    if (focusedWindowId === id && nextWs !== activeWorkspace) {
+      focusFallback(id);
+    } else {
+      emitChange();
+    }
+    a11y?.announce?.(`Moved ${win.title} to Workspace ${nextWs}.`, 'polite');
+    return getPublicState(win);
   }
 
   return {
@@ -1000,6 +1075,9 @@ export function createWindowManager({
     getWindowState,
     getOpenWindows,
     getFocusedWindowId,
+    getActiveWorkspace,
+    switchWorkspace,
+    moveWindowToWorkspace,
     isSnapFlyoutOpen,
     closeSnapFlyout
   };

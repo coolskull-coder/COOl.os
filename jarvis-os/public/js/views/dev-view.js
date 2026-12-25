@@ -1,7 +1,7 @@
 // Jarvis OS — Developer Workspace View
 import { api, unwrapList } from '../api.js';
 
-export function createDevView({ a11y }) {
+export function createDevView({ a11y, onQuickLook = null } = {}) {
   const fileListEl = document.getElementById('dev-file-list');
   const activeFilenameEl = document.getElementById('dev-active-filename');
   const editorEl = document.getElementById('dev-editor');
@@ -10,10 +10,12 @@ export function createDevView({ a11y }) {
   const newFileForm = document.getElementById('dev-new-file-form');
   const newPathInput = document.getElementById('dev-new-path');
   const refreshBtn = document.getElementById('dev-refresh-btn');
+  const quickLookBtn = document.getElementById('dev-quick-look-btn');
   const saveBtn = document.getElementById('dev-save-btn');
   const diagBtn = document.getElementById('dev-diag-btn');
   const testBtn = document.getElementById('dev-test-btn');
   const runBtn = document.getElementById('dev-run-btn');
+  const trashBtn = document.getElementById('dev-trash-btn');
   const deleteBtn = document.getElementById('dev-delete-btn');
 
   let activePath = null;
@@ -57,6 +59,7 @@ export function createDevView({ a11y }) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'list-item-btn';
+      btn.dataset.quickLookPath = file.path;
       if (file.path === activePath) {
         btn.classList.add('is-active');
         btn.setAttribute('aria-current', 'true');
@@ -181,12 +184,34 @@ export function createDevView({ a11y }) {
     }
   }
 
+  async function moveActiveToTrash() {
+    if (!activePath) return;
+    const target = activePath;
+    try {
+      await api.moveToTrash(target);
+      activePath = null;
+      if (activeFilenameEl) activeFilenameEl.textContent = 'No file selected';
+      if (editorEl) editorEl.value = '';
+      setStatus('trashed', 'ok');
+      a11y.announce(`Moved ${target} to Trash.`, 'polite');
+      await refresh();
+    } catch (err) {
+      setStatus('error', 'danger');
+      if (outputEl) outputEl.textContent = `Trash error: ${err.message}`;
+    }
+  }
+
   function init() {
     refreshBtn?.addEventListener('click', refresh);
+    quickLookBtn?.addEventListener('click', () => {
+      if (activePath) onQuickLook?.(activePath);
+      else a11y.announce('Select a workspace file first for Quick Look.', 'polite');
+    });
     saveBtn?.addEventListener('click', save);
     diagBtn?.addEventListener('click', runDiagnostics);
     testBtn?.addEventListener('click', () => execute('test'));
     runBtn?.addEventListener('click', () => execute('run'));
+    trashBtn?.addEventListener('click', moveActiveToTrash);
     deleteBtn?.addEventListener('click', deleteActive);
 
     newFileForm?.addEventListener('submit', async (event) => {

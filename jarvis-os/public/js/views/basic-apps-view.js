@@ -1,19 +1,117 @@
 // Jarvis OS — Basic Windows Apps (Explorer, Terminal, Notepad, Calculator) & Privacy Browsers (Brave, Tor)
-import { requestJson } from '../api.js';
+import { api, requestJson } from '../api.js';
 
-export function createBasicAppsViews({ a11y, onOpenApp } = {}) {
+export function createBasicAppsViews({ a11y, onOpenApp, onQuickLook } = {}) {
   // 1. File Explorer
   const explorerRefreshBtn = document.getElementById('explorer-refresh-btn');
+  const explorerQuickLookBtn = document.getElementById('explorer-quick-look-btn');
+  const explorerZipBtn = document.getElementById('explorer-zip-btn');
+  const explorerUnzipBtn = document.getElementById('explorer-unzip-btn');
+  const explorerTrashBtn = document.getElementById('explorer-trash-btn');
   const explorerNewForm = document.getElementById('explorer-new-form');
   const explorerNewName = document.getElementById('explorer-new-name');
   const explorerListEl = document.getElementById('explorer-file-list');
   const explorerPreviewEl = document.getElementById('explorer-preview');
 
+  let selectedExplorerPath = null;
+
+  function collectExplorerFiles(nodes, out = []) {
+    for (const node of nodes || []) {
+      if (!node) continue;
+      if (node.type === 'dir' && Array.isArray(node.children)) {
+        collectExplorerFiles(node.children, out);
+      } else if (node.type === 'file' || (!node.type && node.path)) {
+        out.push(node);
+      }
+    }
+    return out;
+  }
+
+  function updateExplorerToolbarState() {
+    const isZip = Boolean(selectedExplorerPath && selectedExplorerPath.toLowerCase().endsWith('.zip'));
+    if (explorerUnzipBtn) {
+      if (isZip) explorerUnzipBtn.removeAttribute('hidden');
+      else explorerUnzipBtn.setAttribute('hidden', '');
+    }
+  }
+
+  async function selectExplorerFile(filePath) {
+    selectedExplorerPath = filePath;
+    updateExplorerToolbarState();
+    if (explorerListEl) {
+      const btns = explorerListEl.querySelectorAll('button[data-quick-look-path]');
+      for (const b of btns) {
+        const active = b.dataset.quickLookPath === filePath;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-current', active ? 'true' : 'false');
+      }
+    }
+    try {
+      const contentRes = await requestJson(`/api/dev/file?path=${encodeURIComponent(filePath)}`);
+      if (explorerPreviewEl) {
+        explorerPreviewEl.textContent = contentRes.content || '(empty file)';
+      }
+    } catch (err) {
+      if (explorerPreviewEl) {
+        explorerPreviewEl.textContent = `Preview note: ${err.message}`;
+      }
+    }
+  }
+
+  async function movePathToTrash(filePath) {
+    if (!filePath) return;
+    try {
+      await api.moveToTrash(filePath);
+      if (selectedExplorerPath === filePath) {
+        selectedExplorerPath = null;
+        updateExplorerToolbarState();
+        if (explorerPreviewEl) explorerPreviewEl.textContent = `Moved ${filePath} to Trash.`;
+      }
+      a11y?.announce?.(`Moved ${filePath} to Trash.`, 'polite');
+      await refreshExplorer();
+    } catch (err) {
+      if (explorerPreviewEl) explorerPreviewEl.textContent = `Trash error: ${err.message}`;
+      a11y?.announce?.(`Move to Trash failed: ${err.message}`, 'assertive');
+    }
+  }
+
+  async function compressPathToZip(filePath) {
+    if (!filePath) return;
+    const base = filePath.replace(/\.[^/.]+$/, '');
+    const outputPath = `${base}.zip`;
+    try {
+      const res = await api.compressArchive({ paths: [filePath], outputPath });
+      if (explorerPreviewEl) {
+        explorerPreviewEl.textContent = `Compressed ${filePath} -> ${res.outputPath} (${res.compressedBytes} bytes).`;
+      }
+      a11y?.announce?.(`Compressed ${filePath} to ${res.outputPath}.`, 'polite');
+      await refreshExplorer();
+    } catch (err) {
+      if (explorerPreviewEl) explorerPreviewEl.textContent = `Compress error: ${err.message}`;
+      a11y?.announce?.(`Compress failed: ${err.message}`, 'assertive');
+    }
+  }
+
+  async function extractZipFile(archivePath) {
+    if (!archivePath) return;
+    try {
+      const res = await api.extractArchive({ archivePath, destDir: 'extracted' });
+      if (explorerPreviewEl) {
+        explorerPreviewEl.textContent = `Extracted ${(res.extractedFiles || []).length} file(s) from ${archivePath} into ${res.destDir}.`;
+      }
+      a11y?.announce?.(`Extracted ${archivePath} into ${res.destDir}.`, 'polite');
+      await refreshExplorer();
+    } catch (err) {
+      if (explorerPreviewEl) explorerPreviewEl.textContent = `Extract error: ${err.message}`;
+      a11y?.announce?.(`Extract failed: ${err.message}`, 'assertive');
+    }
+  }
+
   async function refreshExplorer() {
     if (!explorerListEl) return;
     try {
       const data = await requestJson('/api/dev/files');
-      const files = Array.isArray(data.files) ? data.files : [];
+      const files = collectExplorerFiles(Array.isArray(data.files) ? data.files : []);
       explorerListEl.textContent = '';
 
       // Always show locked PersonalVault virtual folder
@@ -29,18 +127,34 @@ export function createBasicAppsViews({ a11y, onOpenApp } = {}) {
       explorerListEl.appendChild(vaultLi);
 
       for (const file of files) {
+        const p = file.path || file.name || String(file);
         const li = document.createElement('li');
         li.className = 'list-item row-between';
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'btn btn-sm';
-        btn.textContent = file.path || file.name || String(file);
-        btn.addEventListener('click', async () => {
-          const p = file.path || file.name || String(file);
-          const contentRes = await requestJson(`/api/dev/file?path=${encodeURIComponent(p)}`);
-          if (explorerPreviewEl) {
-            explorerPreviewEl.textContent = contentRes.content || '(empty file)';
-          }
+        btn.dataset.quickLookPath = p;
+        if (p === selectedExplorerPath) {
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-current', 'true');
+        }
+        btn.textContent = p;
+        btn.addEventListener('click', () => {
+          void selectExplorerFile(p);
+        });
+
+        const actions = document.createElement('div');
+        actions.className = 'explorer-file-actions';
+
+        const qlBtn = document.createElement('button');
+        qlBtn.type = 'button';
+        qlBtn.className = 'btn btn-sm';
+        qlBtn.textContent = 'Quick Look';
+        qlBtn.addEventListener('click', () => {
+          selectedExplorerPath = p;
+          updateExplorerToolbarState();
+          onQuickLook?.(p);
         });
 
         const openNoteBtn = document.createElement('button');
@@ -48,13 +162,45 @@ export function createBasicAppsViews({ a11y, onOpenApp } = {}) {
         openNoteBtn.className = 'btn btn-sm';
         openNoteBtn.textContent = 'Edit in Notepad';
         openNoteBtn.addEventListener('click', async () => {
-          const p = file.path || file.name || String(file);
           await loadIntoNotepad(p);
           onOpenApp?.('notepad');
         });
-        li.append(btn, openNoteBtn);
+
+        actions.append(qlBtn, openNoteBtn);
+
+        if (p.toLowerCase().endsWith('.zip')) {
+          const unzipBtn = document.createElement('button');
+          unzipBtn.type = 'button';
+          unzipBtn.className = 'btn btn-sm';
+          unzipBtn.textContent = 'Extract .zip';
+          unzipBtn.addEventListener('click', () => {
+            void extractZipFile(p);
+          });
+          actions.appendChild(unzipBtn);
+        } else {
+          const zipBtn = document.createElement('button');
+          zipBtn.type = 'button';
+          zipBtn.className = 'btn btn-sm';
+          zipBtn.textContent = 'Compress .zip';
+          zipBtn.addEventListener('click', () => {
+            void compressPathToZip(p);
+          });
+          actions.appendChild(zipBtn);
+        }
+
+        const trashBtn = document.createElement('button');
+        trashBtn.type = 'button';
+        trashBtn.className = 'btn btn-danger btn-sm';
+        trashBtn.textContent = 'Move to Trash';
+        trashBtn.addEventListener('click', () => {
+          void movePathToTrash(p);
+        });
+        actions.appendChild(trashBtn);
+
+        li.append(btn, actions);
         explorerListEl.appendChild(li);
       }
+      updateExplorerToolbarState();
     } catch (err) {
       if (explorerPreviewEl) explorerPreviewEl.textContent = `Explorer error: ${err.message}`;
     }
@@ -239,6 +385,24 @@ export function createBasicAppsViews({ a11y, onOpenApp } = {}) {
 
   function init() {
     explorerRefreshBtn?.addEventListener('click', refreshExplorer);
+    explorerQuickLookBtn?.addEventListener('click', () => {
+      if (selectedExplorerPath) {
+        onQuickLook?.(selectedExplorerPath);
+      } else {
+        a11y?.announce?.('Select a file first for Quick Look.', 'polite');
+      }
+    });
+    explorerTrashBtn?.addEventListener('click', () => {
+      if (selectedExplorerPath) void movePathToTrash(selectedExplorerPath);
+    });
+    explorerZipBtn?.addEventListener('click', () => {
+      if (selectedExplorerPath) void compressPathToZip(selectedExplorerPath);
+    });
+    explorerUnzipBtn?.addEventListener('click', () => {
+      if (selectedExplorerPath && selectedExplorerPath.toLowerCase().endsWith('.zip')) {
+        void extractZipFile(selectedExplorerPath);
+      }
+    });
     explorerNewForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = explorerNewName?.value?.trim();

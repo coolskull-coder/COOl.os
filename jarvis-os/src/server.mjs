@@ -20,6 +20,10 @@ import { createDevModule } from './modules/dev.mjs';
 import { createDesignerModule } from './modules/designer.mjs';
 import { createOfficeModule } from './modules/office.mjs';
 import { createSecurityModule } from './modules/security.mjs';
+import { createDailyP0aRouter } from './modules/daily-p0a-router.mjs';
+import { createDailyP0bRouter } from './modules/daily-p0b-router.mjs';
+import { createDailyP1Router } from './modules/daily-p1-router.mjs';
+import { createDailyP2Router } from './modules/daily-p2-router.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -317,6 +321,52 @@ export async function createApp({
     phoneCompanion,
     emit
   });
+
+  const p0aRouter = createDailyP0aRouter({
+    db: dbHandle.db,
+    emit
+  });
+  const p0bRouter = createDailyP0bRouter({
+    db: dbHandle.db,
+    dataDir: dbHandle.dataDir,
+    workspaceDir: dbHandle.workspaceDir,
+    dev,
+    systemMetrics,
+    appLauncher,
+    training,
+    managerAgent,
+    permissionVault,
+    emit
+  });
+  const p1Router = createDailyP1Router({
+    db: dbHandle.db,
+    dataDir: dbHandle.dataDir,
+    workspaceDir: dbHandle.workspaceDir,
+    dev,
+    archive: p0bRouter.archive,
+    systemMetrics,
+    privacyGuard,
+    permissionVault,
+    emit
+  });
+  const quickSettingsAdapter = {
+    ...p0aRouter.quickSettings,
+    update: (patch) => p0aRouter.quickSettings.updateSettings(patch)
+  };
+  const p2Router = createDailyP2Router({
+    db: dbHandle.db,
+    dataDir: dbHandle.dataDir,
+    workspaceDir: dbHandle.workspaceDir,
+    secretKey: dbHandle.secretKey,
+    permissionVault,
+    quickSettings: quickSettingsAdapter,
+    clock: p0aRouter.clock,
+    calendar: p0aRouter.calendar,
+    backup: p1Router.backup,
+    emit
+  });
+  const dailyRouters = [p0aRouter, p0bRouter, p1Router, p2Router];
+  const routeHelpers = { readJsonBody, sendJson, sendRaw, makeHttpError, matchPath };
 
   const publicRealRoot = fs.existsSync(PUBLIC_DIR) ? fs.realpathSync(PUBLIC_DIR) : PUBLIC_DIR;
   let boundPort = port;
@@ -874,6 +924,15 @@ export async function createApp({
       return sendJson(res, 200, { history: multiosDesk.getHistory() });
     }
 
+    // 11. Daily-Driver OS Subsystems (P0/P1/P2)
+    if (pathname.startsWith('/api/daily/')) {
+      for (const router of dailyRouters) {
+        if (await router.handleRoute(req, res, urlObj, routeHelpers)) {
+          return;
+        }
+      }
+    }
+
     throw makeHttpError(404, 'NOT_FOUND', `API endpoint not found: ${method} ${pathname}`);
   }
 
@@ -941,7 +1000,11 @@ export async function createApp({
       await Promise.allSettled([
         training.shutdown(),
         appLauncher.shutdown(),
-        managerAgent.shutdown()
+        managerAgent.shutdown(),
+        p0aRouter.shutdown(),
+        p0bRouter.shutdown(),
+        p1Router.shutdown(),
+        p2Router.shutdown()
       ]);
 
       try {

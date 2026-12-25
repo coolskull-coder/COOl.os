@@ -16,7 +16,19 @@ const DEFAULT_APPS = [
   { id: 'notepad', label: 'Notepad', keywords: ['notes', 'text', 'editor'] },
   { id: 'calculator', label: 'Calculator', keywords: ['calc', 'math'] },
   { id: 'brave', label: 'Brave Browser', keywords: ['browser', 'web', 'brave', 'privacy'] },
-  { id: 'tor', label: 'Tor Browser', keywords: ['browser', 'tor', 'onion', 'anonymous'] }
+  { id: 'tor', label: 'Tor Browser', keywords: ['browser', 'tor', 'onion', 'anonymous'] },
+  { id: 'clock', label: 'Clock', keywords: ['clock', 'world', 'timezone', 'alarm', 'timer', 'stopwatch'] },
+  { id: 'calendar', label: 'Calendar', keywords: ['calendar', 'events', 'schedule', 'tasks', 'reminders', 'todo'] },
+  { id: 'clipboard', label: 'Clipboard', keywords: ['clipboard', 'copy', 'paste', 'history', 'ring', 'pin'] },
+  { id: 'capture', label: 'Capture', keywords: ['screenshot', 'capture', 'annotate', 'png', 'canvas', 'draw'] },
+  { id: 'trash', label: 'Trash', keywords: ['trash', 'recycle', 'bin', 'delete', 'restore', 'purge'] },
+  { id: 'archive', label: 'Archive', keywords: ['archive', 'zip', 'compress', 'extract', 'unzip'] },
+  { id: 'taskmanager', label: 'Task Manager', keywords: ['task', 'manager', 'cpu', 'ram', 'memory', 'processes', 'monitor', 'kill'] },
+  { id: 'brief', label: 'Morning Brief', keywords: ['brief', 'morning', 'weather', 'agenda', 'tasks', 'summary'] },
+  { id: 'backup', label: 'Backups', keywords: ['backup', 'snapshot', 'restore', 'diff', 'checksum', 'retention'] },
+  { id: 'recall', label: 'Semantic Recall', keywords: ['recall', 'semantic', 'search', 'memory', 'bm25', 'trigram', 'context'] },
+  { id: 'secrets-vault', label: 'Personal Vault', keywords: ['vault', 'secrets', 'password', 'totp', '2fa', 'passkey', 'credentials'] },
+  { id: 'sync', label: 'Local Sync', keywords: ['sync', 'export', 'import', 'offline', 'bundle', 'merge', 'queue'] }
 ];
 
 const DESK_ROLES = [
@@ -296,6 +308,10 @@ export function createStartMenu({
 
       window.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && isOpen()) {
+          const higher = document.querySelector(
+            '#command-palette-modal:not([hidden]), #a11y-modal:not([hidden]), #shortcuts-modal:not([hidden]), #quick-look-modal:not([hidden]), #desktop-context-menu:not([hidden]), #snap-layout-flyout:not([hidden]), #notification-center-flyout:not([hidden]), #quick-settings-flyout:not([hidden])'
+          );
+          if (higher) return;
           event.preventDefault();
           close({ restoreFocus: true });
         }

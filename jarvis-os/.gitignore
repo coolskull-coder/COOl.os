@@ -1,0 +1,14 @@
+# Jarvis OS runtime data & secrets
+.jarvis-data/
+*.db
+*.db-wal
+*.db-shm
+.secret
+.env
+.env.*
+
+# Node / OS / Editor temp artifacts
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db

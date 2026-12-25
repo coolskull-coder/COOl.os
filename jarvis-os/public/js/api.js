@@ -18,18 +18,65 @@ async function parseBody(res) {
   return res.text();
 }
 
+const SYNC_QUEUE_KEY = 'jarvis.sync.queue';
+const QUEUEABLE_DAILY_RE = /^\/api\/daily\/(quick-settings|notifications|clock|calendar|tasks|clipboard|weather)/;
+
+function enqueueOfflineMutation(url, options) {
+  if (typeof localStorage === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(SYNC_QUEUE_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    const queue = Array.isArray(list) ? list : [];
+    let body = options.body;
+    if (typeof body === 'string') {
+      try {
+        body = JSON.parse(body);
+      } catch {
+        // keep string
+      }
+    }
+    const entry = {
+      id: `q_${Date.now()}_${Math.random().toString(16).slice(2, 8)}`,
+      method: (options.method || 'POST').toUpperCase(),
+      url,
+      body,
+      queuedAt: new Date().toISOString()
+    };
+    queue.push(entry);
+    localStorage.setItem(SYNC_QUEUE_KEY, JSON.stringify(queue.slice(-100)));
+    if (typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('jarvis:sync-queue-updated', { detail: { count: queue.length } }));
+    }
+    return entry;
+  } catch {
+    return null;
+  }
+}
+
 export async function requestJson(url, options = {}) {
   const headers = new Headers(options.headers || {});
   if (options.body !== undefined && typeof options.body !== 'string') {
     headers.set('Content-Type', 'application/json');
   }
-  const res = await fetch(url, {
-    ...options,
-    headers,
-    body: options.body !== undefined && typeof options.body !== 'string'
-      ? JSON.stringify(options.body)
-      : options.body
-  });
+  let res;
+  try {
+    res = await fetch(url, {
+      ...options,
+      headers,
+      body: options.body !== undefined && typeof options.body !== 'string'
+        ? JSON.stringify(options.body)
+        : options.body
+    });
+  } catch (networkErr) {
+    const method = String(options.method || 'GET').toUpperCase();
+    if (method !== 'GET' && method !== 'HEAD' && QUEUEABLE_DAILY_RE.test(String(url))) {
+      const queued = enqueueOfflineMutation(url, options);
+      if (queued) {
+        return { queuedOffline: true, entry: queued };
+      }
+    }
+    throw networkErr;
+  }
   const payload = await parseBody(res);
   if (!res.ok) {
     const msg = (payload && typeof payload === 'object' && payload.error) || res.statusText || 'Request failed';
@@ -178,7 +225,89 @@ export const api = {
   getMultiosState: () => requestJson('/api/multios/state'),
   updateMultiosState: (patch) => requestJson('/api/multios/state', { method: 'PATCH', body: patch }),
   execMultiosCommand: (body) => requestJson('/api/multios/exec', { method: 'POST', body }),
-  getMultiosHistory: () => requestJson('/api/multios/history')
+  getMultiosHistory: () => requestJson('/api/multios/history'),
+
+  // Daily-Driver M1: Quick Settings, Notifications, Clock, Calendar & Tasks
+  getQuickSettings: () => requestJson('/api/daily/quick-settings'),
+  updateQuickSettings: (patch) => requestJson('/api/daily/quick-settings', { method: 'PATCH', body: patch }),
+  listNotifications: (limit) => requestJson(limit ? `/api/daily/notifications?limit=${encodeURIComponent(limit)}` : '/api/daily/notifications'),
+  pushNotification: (body) => requestJson('/api/daily/notifications', { method: 'POST', body }),
+  markNotificationRead: (id) => requestJson(`/api/daily/notifications/${encodeURIComponent(id)}/read`, { method: 'POST', body: {} }),
+  markAllNotificationsRead: () => requestJson('/api/daily/notifications/read-all', { method: 'POST', body: {} }),
+  dismissNotification: (id) => requestJson(`/api/daily/notifications/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  clearNotifications: () => requestJson('/api/daily/notifications', { method: 'DELETE' }),
+  getClockState: () => requestJson('/api/daily/clock/state'),
+  addClockCity: (body) => requestJson('/api/daily/clock/cities', { method: 'POST', body }),
+  deleteClockCity: (id) => requestJson(`/api/daily/clock/cities/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  createClockAlarm: (body) => requestJson('/api/daily/clock/alarms', { method: 'POST', body }),
+  updateClockAlarm: (id, patch) => requestJson(`/api/daily/clock/alarms/${encodeURIComponent(id)}`, { method: 'PATCH', body: patch }),
+  deleteClockAlarm: (id) => requestJson(`/api/daily/clock/alarms/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  createClockTimer: (body) => requestJson('/api/daily/clock/timers', { method: 'POST', body }),
+  clockTimerAction: (id, action) => requestJson(`/api/daily/clock/timers/${encodeURIComponent(id)}/action`, { method: 'POST', body: { action } }),
+  deleteClockTimer: (id) => requestJson(`/api/daily/clock/timers/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  tickClock: (body = {}) => requestJson('/api/daily/clock/tick', { method: 'POST', body }),
+  listCalendarEvents: (month) => requestJson(month ? `/api/daily/calendar/events?month=${encodeURIComponent(month)}` : '/api/daily/calendar/events'),
+  createCalendarEvent: (body) => requestJson('/api/daily/calendar/events', { method: 'POST', body }),
+  updateCalendarEvent: (id, patch) => requestJson(`/api/daily/calendar/events/${encodeURIComponent(id)}`, { method: 'PATCH', body: patch }),
+  deleteCalendarEvent: (id) => requestJson(`/api/daily/calendar/events/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  checkCalendarReminders: (body = {}) => requestJson('/api/daily/calendar/check-reminders', { method: 'POST', body }),
+  listDailyTasks: () => requestJson('/api/daily/tasks'),
+  createDailyTask: (body) => requestJson('/api/daily/tasks', { method: 'POST', body }),
+  updateDailyTask: (id, patch) => requestJson(`/api/daily/tasks/${encodeURIComponent(id)}`, { method: 'PATCH', body: patch }),
+  deleteDailyTask: (id) => requestJson(`/api/daily/tasks/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+
+  // Daily-Driver M2: Clipboard, Capture, Trash, Archive, Task Manager
+  listClipboard: (q = '') => requestJson(q ? `/api/daily/clipboard?q=${encodeURIComponent(q)}` : '/api/daily/clipboard'),
+  addClipboardItem: (body) => requestJson('/api/daily/clipboard', { method: 'POST', body }),
+  pinClipboardItem: (id, pinned) => requestJson(`/api/daily/clipboard/${encodeURIComponent(id)}`, { method: 'PATCH', body: { pinned } }),
+  deleteClipboardItem: (id) => requestJson(`/api/daily/clipboard/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  clearClipboard: () => requestJson('/api/daily/clipboard/clear', { method: 'POST', body: {} }),
+  listCaptures: () => requestJson('/api/daily/captures'),
+  saveCapture: (body) => requestJson('/api/daily/captures', { method: 'POST', body }),
+  deleteCapture: (id) => requestJson(`/api/daily/captures/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  listTrash: () => requestJson('/api/daily/trash'),
+  moveToTrash: (filePath) => requestJson('/api/daily/trash/move', { method: 'POST', body: { path: filePath } }),
+  restoreTrashItem: (id, targetPath) => requestJson(`/api/daily/trash/${encodeURIComponent(id)}/restore`, { method: 'POST', body: targetPath ? { targetPath } : {} }),
+  purgeTrashItem: (id) => requestJson(`/api/daily/trash/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  emptyTrash: () => requestJson('/api/daily/trash/empty', { method: 'POST', body: {} }),
+  listArchive: (relPath) => requestJson(`/api/daily/archive/list?path=${encodeURIComponent(relPath)}`),
+  compressArchive: (body) => requestJson('/api/daily/archive/compress', { method: 'POST', body }),
+  extractArchive: (body) => requestJson('/api/daily/archive/extract', { method: 'POST', body }),
+  getTaskManager: () => requestJson('/api/daily/task-manager'),
+  endTask: (body) => requestJson('/api/daily/task-manager/end-task', { method: 'POST', body }),
+
+  // Daily-Driver M3: Global Search, Quick Look, Brief/Weather, Backups
+  globalSearch: (q = '') => requestJson(`/api/daily/search?q=${encodeURIComponent(q)}`),
+  evalExpression: (expression) => requestJson('/api/daily/eval', { method: 'POST', body: { expression } }),
+  quickLook: (relPath) => requestJson(`/api/daily/quick-look?path=${encodeURIComponent(relPath)}`),
+  getBrief: () => requestJson('/api/daily/brief'),
+  getWeather: () => requestJson('/api/daily/weather'),
+  updateWeather: (patch) => requestJson('/api/daily/weather', { method: 'PATCH', body: patch }),
+  listBackups: () => requestJson('/api/daily/backups'),
+  createBackup: (body = {}) => requestJson('/api/daily/backups', { method: 'POST', body }),
+  diffBackup: (id) => requestJson(`/api/daily/backups/${encodeURIComponent(id)}/diff`),
+  restoreBackup: (id) => requestJson(`/api/daily/backups/${encodeURIComponent(id)}/restore`, { method: 'POST', body: {} }),
+  updateBackupPolicy: (patch) => requestJson('/api/daily/backups/policy', { method: 'PATCH', body: patch }),
+  deleteBackup: (id) => requestJson(`/api/daily/backups/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+
+  // Daily-Driver M4: Semantic Recall, Quick Actions, Personal Vault, Local Sync
+  reindexRecall: () => requestJson('/api/daily/recall/reindex', { method: 'POST', body: {} }),
+  searchRecall: (q = '', limit = 20) => requestJson(`/api/daily/recall/search?q=${encodeURIComponent(q)}&limit=${encodeURIComponent(limit)}`),
+  parseQuickAction: (text) => requestJson('/api/daily/quick-actions/parse', { method: 'POST', body: { text } }),
+  getPersonalVaultStatus: () => requestJson('/api/daily/personal-vault/status'),
+  setupPersonalVault: (body) => requestJson('/api/daily/personal-vault/setup', { method: 'POST', body }),
+  unlockPersonalVault: (body) => requestJson('/api/daily/personal-vault/unlock', { method: 'POST', body }),
+  lockPersonalVault: () => requestJson('/api/daily/personal-vault/lock', { method: 'POST', body: {} }),
+  listPersonalVaultItems: () => requestJson('/api/daily/personal-vault/items'),
+  createPersonalVaultItem: (body) => requestJson('/api/daily/personal-vault/items', { method: 'POST', body }),
+  updatePersonalVaultItem: (id, patch) => requestJson(`/api/daily/personal-vault/items/${encodeURIComponent(id)}`, { method: 'PATCH', body: patch }),
+  getPersonalVaultTotp: (id, body = {}) => requestJson(`/api/daily/personal-vault/items/${encodeURIComponent(id)}/totp`, { method: 'POST', body }),
+  signPersonalVaultChallenge: (id, body) => requestJson(`/api/daily/personal-vault/items/${encodeURIComponent(id)}/sign`, { method: 'POST', body }),
+  revealPersonalVaultItem: (id) => requestJson(`/api/daily/personal-vault/items/${encodeURIComponent(id)}/reveal`, { method: 'POST', body: {} }),
+  deletePersonalVaultItem: (id) => requestJson(`/api/daily/personal-vault/items/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  getSyncStatus: () => requestJson('/api/daily/sync/status'),
+  exportSyncBundle: (passphrase = '') => requestJson(passphrase ? `/api/daily/sync/export?passphrase=${encodeURIComponent(passphrase)}` : '/api/daily/sync/export'),
+  importSyncBundle: ({ bundle, passphrase = '' }) => requestJson('/api/daily/sync/import', { method: 'POST', body: { bundle, passphrase } })
 };
 
 export function subscribeEvents(handlers = {}) {
@@ -196,7 +325,21 @@ export function subscribeEvents(handlers = {}) {
     'vault:blocked',
     'vault:permission_requested',
     'vault:permission_resolved',
-    'multios:state_changed'
+    'multios:state_changed',
+    'daily:quick_settings',
+    'daily:notification',
+    'daily:clock_tick',
+    'daily:calendar_changed',
+    'daily:clipboard',
+    'daily:capture',
+    'daily:trash',
+    'daily:archive',
+    'daily:backup_created',
+    'daily:backup_restored',
+    'daily:recall_indexed',
+    'daily:quick_action',
+    'daily:personal_vault',
+    'daily:sync'
   ];
 
   for (const name of eventNames) {

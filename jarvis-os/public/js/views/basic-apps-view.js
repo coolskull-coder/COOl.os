@@ -363,15 +363,20 @@ export function createBasicAppsViews({ a11y, onOpenApp, onQuickLook } = {}) {
       }
     });
 
+    let autoLoaded = false;
     return {
       refresh: async () => {
+        if (!autoLoaded && urlInput?.value) {
+          autoLoaded = true;
+          navigateInFrame(urlInput.value);
+        }
         try {
           const info = await requestJson('/api/system/host-browsers');
           const entry = info[kind];
           if (statusEl && entry) {
             statusEl.textContent = entry.installed
-              ? `Host binary detected: ${entry.path}`
-              : `Built-in ${kind === 'brave' ? 'Brave Shield' : 'Tor Circuit'} mode active (host binary not installed).`;
+              ? `Host binary detected: ${entry.path} (Click "Launch Real Brave on PC" for full JS sites)`
+              : `Built-in ${kind === 'brave' ? 'Brave Shield' : 'Tor Circuit'} privacy proxy active.`;
           }
         } catch {
           // ignore

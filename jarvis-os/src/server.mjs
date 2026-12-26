@@ -457,13 +457,22 @@ export async function createApp({
       });
     }
     if (method === 'GET' && pathname === '/api/browser/view') {
-      const rawUrl = urlObj.searchParams.get('url') || '';
+      let rawUrl = urlObj.searchParams.get('url') || '';
       const mode = urlObj.searchParams.get('mode') === 'tor' ? 'tor' : 'brave';
       if (!/^https?:\/\//i.test(rawUrl)) {
         res.writeHead(400, { 'Content-Type': 'text/html; charset=utf-8', 'X-Frame-Options': 'SAMEORIGIN' });
         res.end('<html><body><p>Enter a valid http:// or https:// URL.</p></body></html>');
         return;
       }
+      // Forward extra search query params (e.g. ?q=... from DuckDuckGo form submissions)
+      const targetObj = new URL(rawUrl);
+      for (const [k, v] of urlObj.searchParams.entries()) {
+        if (k !== 'url' && k !== 'mode') {
+          targetObj.searchParams.set(k, v);
+        }
+      }
+      rawUrl = targetObj.toString();
+
       try {
         privacyGuard.checkOutbound(rawUrl, { category: 'browser', method: 'GET' });
       } catch (err) {
@@ -484,9 +493,27 @@ export async function createApp({
         let body = await upstream.text();
         if (ct.includes('html')) {
           const safeBase = rawUrl.replace(/"/g, '&quot;');
+          const proxyUrl = (href) => {
+            try {
+              const abs = new URL(href, rawUrl).toString();
+              if (!/^https?:\/\//i.test(abs)) return href;
+              return `/api/browser/view?mode=${mode}&url=${encodeURIComponent(abs)}`;
+            } catch {
+              return href;
+            }
+          };
           const banner = `<div style="font-family:sans-serif;font-size:12px;padding:6px 10px;background:#111827;color:#e5e7eb;border-bottom:1px solid #374151;">${mode === 'tor' ? 'Tor Privacy Proxy' : 'Brave Shields Proxy'} · ${safeBase}</div>`;
           body = body
             .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+            .replace(/\bhref=(["'])([^"']+)\1/gi, (_, q, href) => `href=${q}${proxyUrl(href)}${q}`)
+            .replace(/<form\b([^>]*)>/gi, (tag, attrs) => {
+              const actMatch = attrs.match(/\baction=(["'])([^"']*)\1/i);
+              const absAction = actMatch ? (() => { try { return new URL(actMatch[2], rawUrl).toString(); } catch { return rawUrl; } })() : rawUrl;
+              const cleaned = attrs
+                .replace(/\baction=(["'])[^"']*\1/gi, '')
+                .replace(/\bmethod=(["'])[^"']*\1/gi, '');
+              return `<form action="/api/browser/view" method="get"${cleaned}><input type="hidden" name="mode" value="${mode}"><input type="hidden" name="url" value="${absAction.replace(/"/g, '&quot;')}">`;
+            })
             .replace(/<head([^>]*)>/i, `<head$1><base href="${safeBase}">`)
             .replace(/<body([^>]*)>/i, `<body$1>${banner}`);
         }
